@@ -1,0 +1,13 @@
+the-password /home/claude/work/site3/out/v11.mp4 32.5-43.5
+what-the-fire-took /home/claude/work/site3/out/v12.mp4 7.0-16.5
+the-vessel /home/claude/portfolio/v7.mp4 1.0-11.0
+the-primordial-twins /home/claude/portfolio/v8.mp4 31.0-41.5
+the-axis /home/claude/portfolio/v9.mp4 43.0-55.0
+through-these-hands /home/claude/portfolio/v6.mp4 27.5-39.5
+the-roof-of-the-world /home/claude/portfolio/v3.mp4 12.0-21.5
+the-last-friend /home/claude/portfolio/v10.mp4 34.0-46.5
+the-descent /home/claude/portfolio/v1.mp4 18.0-29.5
+the-offering /home/claude/portfolio/v2.mp4 19.0-29.5
+the-inheritance /home/claude/portfolio/v4.mp4 1.0-4.8,16.0-20.8
+the-crossing /home/claude/portfolio/v5.mp4 6.0-18.0
+showreel /home/claude/portfolio/showreel.mp4 1.0-15.5
