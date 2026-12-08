@@ -4,308 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amirshayan Orfi — AI Artist · Video Creator · Motion Designer</title>
-<meta name="description" content="Amirshayan Orfi builds cinematic worlds with AI — directed, graded and cut by hand. AI artist, video creator, motion designer.">
+<meta name="description" content="Amirshayan Orfi builds cinematic worlds with AI — directed, graded and cut by hand.">
 <link rel="canonical" href="https://www.amirshayanorfi.com/">
 <meta name="theme-color" content="#000000">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Amirshayan Orfi">
-<meta property="og:url" content="https://www.amirshayanorfi.com/">
-<meta property="og:title" content="Amirshayan Orfi — AI Artist · Video Creator · Motion Designer">
-<meta property="og:description" content="Amirshayan Orfi builds cinematic worlds with AI — directed, graded and cut by hand. AI artist, video creator, motion designer.">
-<meta property="og:image" content="https://www.amirshayanorfi.com/v11_poster.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M10 27V14a6 6 0 0 1 12 0v13' fill='none' stroke='%23ECECE8' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=84a1e4ad">
-<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/films/*"},{"href_matches":"/showreel/"},{"href_matches":"/"}]},"eagerness":"moderate"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Amirshayan Orfi", "url": "https://www.amirshayanorfi.com/", "jobTitle": "AI Artist, Video Creator, Motion Designer", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}, "sameAs": ["https://www.linkedin.com/in/amirshayanorfi", "https://vimeo.com/amirshayanorfi", "https://www.instagram.com/amirshayanorfi/"]}</script>
+<style>
+:root{
+  --bg:#040404;
+  --ink:#ece9e2;
+  --ink-2:#a9a69f;
+  --ink-3:#7d7a73;
+  --gold:#d4af37;
+  --line:rgba(236,233,226,.12);
+  --serif:'Cormorant Garamond',Cormorant,'Times New Roman',serif;
+  --sans:'Archivo',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --m:clamp(20px,3.4vw,52px);
+  --lamp:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;color-scheme:dark}
+body{min-height:100svh;color:var(--ink);font:350 1.0625rem/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:fixed;left:var(--m);top:-4rem;z-index:100;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:999px;font-size:.875rem;text-decoration:none}
+.skip:focus{top:.75rem}
+#cursor,#cursor-glow{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);}
+#cursor{width:10px;height:10px;background:var(--gold);opacity:0;transition:opacity .2s}
+#cursor-glow{width:40px;height:40px;border:1px solid var(--gold);opacity:0;mix-blend-mode:difference}
+body:not(.touch-device) #cursor,body:not(.touch-device) #cursor-glow{opacity:1}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 600px at var(--mx,50%) var(--my,50%),rgba(212,175,55,.12),transparent 60%),#040404;transition:background .4s ease}
+header{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:linear-gradient(to bottom,rgba(4,4,4,.6),transparent);backdrop-filter:blur(6px)}
+.logo{font:500 1.25rem/1 var(--serif);letter-spacing:.02em;cursor:pointer}
+nav ul{display:flex;gap:clamp(1rem,2.4vw,2rem);list-style:none;font-size:.875rem}
+nav a{color:var(--ink-2);transition:color .2s}
+nav a:hover{color:var(--gold)}
+.counter{font-size:.75rem;color:var(--ink-3);min-width:4.5em;text-align:right}
+.ticker{overflow:hidden;background:#0a0a0a;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+.track{display:flex;gap:3rem;animation:marquee 25s linear infinite}
+.track span{font:700 .85rem/1 var(--sans);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .track{animation-play-state:paused}
+.hero{position:relative;min-height:100svh;padding:calc(64px + 2rem) var(--m) 4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero .showreel-wrap{position:relative;width:min(720px,92vw);aspect-ratio:9/16;background:#000;border-radius:24px;overflow:hidden;margin-top:2.5rem;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.hero video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.hero video.ready{opacity:1}
+.play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:var(--gold);color:#040404;border-radius:50%;display:grid;place-items:center;font-size:22px;z-index:4;box-shadow:0 10px 30px rgba(212,175,55,.45);transition:transform .2s,background .2s}
+.play-btn:hover{transform:translate(-50%,-50%) scale(1.1);background:#fff}
+.hero h1{font:300 clamp(4rem,14vw,12rem)/.92 var(--serif);letter-spacing:-.02em;line-height:1;display:flex;gap:.5rem}
+.hero h1 span{display:inline-block}
+.hero .role{color:var(--ink-2);font-size:.95rem;margin-top:.75rem;max-width:34rem}
+.hero .tag{font:italic 300 clamp(1.4rem,2vw,2rem)/1.2 var(--serif);margin-top:.5rem}
+.hero-actions{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.5rem;border-radius:999px;font-size:.95rem;border:1px solid var(--line);transition:all .2s}
+.btn.primary{background:var(--gold);color:#040404;border-color:var(--gold)}
+.btn.primary:hover{background:#fff;border-color:#fff}
+.btn.outline{color:var(--ink)}
+.btn.outline:hover{border-color:var(--gold);color:var(--gold)}
+.films{padding:8rem var(--m) 6rem}
+.section-title{font:300 clamp(2.5rem,5vw,4rem)/1 var(--serif);margin-bottom:3rem;letter-spacing:-.01em}
+.film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.film-card{position:relative;background:#0e0e0e;border:1px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;transition:transform .4s var(--lamp),border-color .3s;transform-style:preserve-3d;perspective:1000px}
+.film-card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(212,175,55,.5)}
+.film-poster{position:relative;width:100%;height:340px;overflow:hidden}
+.film-poster img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--lamp)}
+.film-card:hover .film-poster img{transform:scale(1.05)}
+.film-glare{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0),rgba(212,175,55,.06),rgba(255,255,255,0));transform:translateX(-100%);transition:transform .6s}
+.film-card:hover .film-glare{transform:translateX(100%)}
+.film-info{padding:1.5rem}
+.film-title{font:300 clamp(1.25rem,2vw,1.5rem)/1.1 var(--serif);margin-bottom:.4rem;letter-spacing:-.01em}
+.film-meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.8rem;flex-wrap:wrap}
+.film-tags{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
+.film-tags span{font-size:.7rem;border:1px solid var(--line);padding:.15rem .5rem;border-radius:999px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--lamp),transform .8s var(--lamp)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.about{padding:10rem var(--m) 6rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.portrait-wrap{width:min(400px,100%);aspect-ratio:1088/1344;border-radius:32px;overflow:hidden;border:1px solid var(--line)}
+.portrait-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2);transition:filter .5s}
+.portrait-wrap:hover img{filter:grayscale(0)}
+.about-text{max-width:42rem}
+.about-text h2{font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);margin-bottom:1.5rem;letter-spacing:-.01em}
+.about-text p{color:var(--ink-2);font-size:1.1rem;line-height:1.7;margin-bottom:1.5rem;max-width:36rem}
+.method{margin-top:3rem}
+.method h3{font:300 1.5rem/1.2 var(--serif);margin-bottom:1rem}
+.steps{display:grid;gap:1.5rem}
+.step{padding-left:2rem;border-left:2px solid var(--line)}
+.step .n{font:700 1.2rem/1 var(--sans);color:var(--gold);margin-bottom:.25rem}
+.step p{font-size:.9rem;color:var(--ink-2);line-height:1.6}
+.contact{padding:8rem var(--m) 5rem;text-align:center;max-width:46rem;margin:0 auto}
+.contact h2{font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);margin-bottom:1.5rem}
+.contact p{color:var(--ink-2);max-width:34rem;margin:0 auto 2rem;line-height:1.7}
+.contact .links{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.contact .links a{font:300 1.5rem/1.2 var(--serif);border-bottom:1px solid var(--line);padding-bottom:.4rem;color:var(--ink-2);transition:color .2s,border-color .2s}
+.contact .links a:hover{color:var(--gold);border-color:var(--gold)}
+footer{padding:3rem var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;color:var(--ink-3);flex-wrap:wrap}
+.socials{display:flex;gap:1rem}
+.socials a{color:var(--ink-3);transition:color .2s}
+.socials a:hover{color:var(--gold)}
+@media(max-width:899px){
+  .about{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.5rem,10vw,6rem)}
+  .film-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+</style>
 </head>
-<body>
-<a class="skip" href="#reel">Skip to the films</a>
-<canvas id="ambient" width="24" height="42" aria-hidden="true"></canvas>
-<header class="bar">
-  <a class="mark" href="/">Amirshayan Orfi</a>
-  <nav aria-label="Main"><ul><li><a href="#reel">Films</a></li><li><a href="#credits">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-  <p class="counter num" aria-hidden="true"><b>01</b> / 12</p>
+<body class="">
+<div id="cursor"></div><div id="cursor-glow"></div>
+<div class="ambient"></div>
+
+<header>
+  <div class="logo">Amirshayan Orfi</div>
+  <nav><ul><li><a href="#films">Films</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <div class="counter">01 / 12</div>
 </header>
+
+<div class="ticker"><div class="track">
+  <span>@amirshayanorfi</span><span>Instagram</span><span>LinkedIn</span><span>Vimeo</span><span>The Password</span><span>What the Fire Took</span><span>The Vessel</span><span>The Primordial Twins</span><span>The Axis</span><span>Through These Hands</span><span>The Roof of the World</span><span>The Last Friend</span><span>The Descent</span><span>The Offering</span><span>The Inheritance</span><span>The Crossing</span><span>Amirshayan Orfi — generative AI artist & motion designer, London</span>
+</div></div>
+
 <main>
-  <section class="hero" aria-label="Introduction">
-    <h1><span class="w w1">Amirshayan</span> <span class="w w2">Orfi</span></h1>
-    <div class="screen" style="view-transition-name:screen-showreel">
-      <img src="/showreel_poster.jpg" alt="" width="720" height="1280" fetchpriority="high">
-      <video muted loop playsinline preload="none" data-src="/previews/showreel.mp4" aria-hidden="true" tabindex="-1"></video>
+  <section class="hero">
+    <h1><span>Amirshayan</span> <span>Orfi</span></h1>
+    <p class="role">AI artist, video creator &amp; motion designer.</p>
+    <p class="tag">Worlds built frame by frame.</p>
+    <div class="hero-actions">
+      <a href="#films" class="btn primary">Watch the films</a>
+      <a href="#contact" class="btn outline">Start a project</a>
     </div>
-    <div class="hero-foot">
-      <p class="role">AI artist, video creator and motion designer.</p>
-      <p class="tag">Worlds built frame by frame.</p>
-      <p class="actions"><a class="btn primary" href="/showreel/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Play the showreel <span class="t num">1:00</span></a><a class="btn" href="#contact">Start a project</a></p>
+    <div class="showreel-wrap">
+      <video id="heroVideo" muted loop playsinline preload="none" poster="/showreel_poster.jpg">
+        <source src="/showreel.mp4" type="video/mp4">
+      </video>
+      <button class="play-btn" id="playShowreel">▶</button>
     </div>
   </section>
 
-  <section class="intertitle" aria-label="Statement"><p>I build cinematic worlds with machines — generated frame by frame, then directed, graded and cut by hand.</p></section>
-
-  <section class="reel" id="reel" aria-labelledby="reel-h">
-  <h2 class="vh" id="reel-h">Films</h2>
-  <article class="scene" id="the-password" data-n="01" aria-labelledby="h-the-password">
-    <div class="screen" style="view-transition-name:screen-the-password">
-      <img src="/v11_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-password.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-password/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-password"><a href="/films/the-password/" style="view-transition-name:title-the-password">The Password</a></h3>
-      <p class="logline">Gold on his lips, a field of white masks, a guardian at the dark water. Forgetting is the easy drink; memory has to be asked for, in the right words.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">01<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">1:14</dd><dt>Look</dt><dd><ul class="tags"><li>Ancient Text</li><li>Gold Leaf</li><li>Narration</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-password/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Password</span></a>
-    </div>
-  </article>
-  <article class="scene" id="what-the-fire-took" data-n="02" aria-labelledby="h-what-the-fire-took">
-    <div class="screen" style="view-transition-name:screen-what-the-fire-took">
-      <img src="/v12_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/what-the-fire-took.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/what-the-fire-took/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-what-the-fire-took"><a href="/films/what-the-fire-took/" style="view-transition-name:title-what-the-fire-took">What the Fire Took</a></h3>
-      <p class="logline">A catapult, a veiled man in white, a fire raised to end him. The flames turn cool and take only his chains.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">02<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:34</dd><dt>Look</dt><dd><ul class="tags"><li>Symmetry</li><li>Ritual</li><li>Cold Fire</li></ul></dd></dl>
-      <a class="btn primary" href="/films/what-the-fire-took/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — What the Fire Took</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-vessel" data-n="03" aria-labelledby="h-the-vessel">
-    <div class="screen" style="view-transition-name:screen-the-vessel">
-      <img src="/v7_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-vessel.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-vessel/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-vessel"><a href="/films/the-vessel/" style="view-transition-name:title-the-vessel">The Vessel</a></h3>
-      <p class="logline">A man sealed in black cloth, fists clenched at his chest. Darkness is not the absence of light; it is a vessel closed upon itself for fear of shattering.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">03<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:43</dd><dt>Look</dt><dd><ul class="tags"><li>Low-Key</li><li>Drapery</li><li>Performance</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-vessel/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Vessel</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-primordial-twins" data-n="04" aria-labelledby="h-the-primordial-twins">
-    <div class="screen" style="view-transition-name:screen-the-primordial-twins">
-      <img src="/v8_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-primordial-twins.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-primordial-twins/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-primordial-twins"><a href="/films/the-primordial-twins/" style="view-transition-name:title-the-primordial-twins">The Primordial Twins</a></h3>
-      <p class="logline">Two identical faces in the abyss — one trembling in fear, one resting in grace. The storm only quiets when the two become one.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">04<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:58</dd><dt>Look</dt><dd><ul class="tags"><li>Duality</li><li>Allegory</li><li>Dusk to Dawn</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-primordial-twins/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Primordial Twins</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-axis" data-n="05" aria-labelledby="h-the-axis">
-    <div class="screen" style="view-transition-name:screen-the-axis">
-      <img src="/v9_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-axis.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-axis/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-axis"><a href="/films/the-axis/" style="view-transition-name:title-the-axis">The Axis</a></h3>
-      <p class="logline">A warrior holds his blade upright while the battlefield, the summit, the garden, the lake and the fire dissolve around him. The storm cannot touch the Axis.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">05<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">1:19</dd><dt>Look</dt><dd><ul class="tags"><li>Stillness</li><li>Mysticism</li><li>Shifting Worlds</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-axis/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Axis</span></a>
-    </div>
-  </article>
-  <article class="scene" id="through-these-hands" data-n="06" aria-labelledby="h-through-these-hands">
-    <div class="screen" style="view-transition-name:screen-through-these-hands">
-      <img src="/v6_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/through-these-hands.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/through-these-hands/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-through-these-hands"><a href="/films/through-these-hands/" style="view-transition-name:title-through-these-hands">Through These Hands</a></h3>
-      <p class="logline">A curtain breathes, a rope holds, a road opens in the rain. One life, remembered by the hands that held it.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">06<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:58</dd><dt>Look</dt><dd><ul class="tags"><li>First-Person</li><li>One Life</li><li>Analog Grade</li></ul></dd></dl>
-      <a class="btn primary" href="/films/through-these-hands/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — Through These Hands</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-roof-of-the-world" data-n="07" aria-labelledby="h-the-roof-of-the-world">
-    <div class="screen" style="view-transition-name:screen-the-roof-of-the-world">
-      <img src="/v3_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-roof-of-the-world.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-roof-of-the-world/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-roof-of-the-world"><a href="/films/the-roof-of-the-world/" style="view-transition-name:title-the-roof-of-the-world">The Roof of the World</a></h3>
-      <p class="logline">Snow on the altar, crows in the colonnade. An old man reads the pool of night at his feet.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">07<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">1:09</dd><dt>Look</dt><dd><ul class="tags"><li>Monochrome</li><li>Architecture</li><li>Atmosphere</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-roof-of-the-world/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Roof of the World</span></a>
-    </div>
-  </article>
-  <figure class="intertitle"><blockquote><p>He always knew the sky would fall.</p></blockquote><figcaption>The Roof of the World, 1:02</figcaption></figure>
-  <article class="scene" id="the-last-friend" data-n="08" aria-labelledby="h-the-last-friend">
-    <div class="screen" style="view-transition-name:screen-the-last-friend">
-      <img src="/v10_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-last-friend.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-last-friend/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-last-friend"><a href="/films/the-last-friend/" style="view-transition-name:title-the-last-friend">The Last Friend</a></h3>
-      <p class="logline">An attic room, a dying artist, and Death at the bedside with a violin. He is not being taken; he is being accompanied.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">08<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:52</dd><dt>Look</dt><dd><ul class="tags"><li>Living Painting</li><li>Memento Mori</li><li>Lamplight</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-last-friend/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Last Friend</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-descent" data-n="09" aria-labelledby="h-the-descent">
-    <div class="screen" style="view-transition-name:screen-the-descent">
-      <img src="/v1_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-descent.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-descent/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-descent"><a href="/films/the-descent/" style="view-transition-name:title-the-descent">The Descent</a></h3>
-      <p class="logline">A sunken temple. A body remembering the way down. Light arrives from a surface no one recalls leaving.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">09<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:46</dd><dt>Look</dt><dd><ul class="tags"><li>AI Cinematography</li><li>Underwater</li><li>Worldbuilding</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-descent/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Descent</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-offering" data-n="10" aria-labelledby="h-the-offering">
-    <div class="screen" style="view-transition-name:screen-the-offering">
-      <img src="/v2_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-offering.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-offering/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-offering"><a href="/films/the-offering/" style="view-transition-name:title-the-offering">The Offering</a></h3>
-      <p class="logline">Bread from heaven, chains at the wrist. What is given always carries the weight of where it came from.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">10<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:53</dd><dt>Look</dt><dd><ul class="tags"><li>Chiaroscuro</li><li>Desert</li><li>Character</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-offering/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Offering</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-inheritance" data-n="11" aria-labelledby="h-the-inheritance">
-    <div class="screen" style="view-transition-name:screen-the-inheritance">
-      <img src="/v4_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-inheritance.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-inheritance/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-inheritance"><a href="/films/the-inheritance/" style="view-transition-name:title-the-inheritance">The Inheritance</a></h3>
-      <p class="logline">You spent your entire life inside a house someone else drew. The library keeps the blueprints; the glass keeps falling.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">11<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:48</dd><dt>Look</dt><dd><ul class="tags"><li>Gothic</li><li>Grayscale</li><li>Motion Type</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-inheritance/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Inheritance</span></a>
-    </div>
-  </article>
-  <article class="scene" id="the-crossing" data-n="12" aria-labelledby="h-the-crossing">
-    <div class="screen" style="view-transition-name:screen-the-crossing">
-      <img src="/v5_poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="/previews/the-crossing.mp4" aria-hidden="true" tabindex="-1"></video>
-      <a href="/films/the-crossing/" tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <div class="scene-text">
-      <h3 id="h-the-crossing"><a href="/films/the-crossing/" style="view-transition-name:title-the-crossing">The Crossing</a></h3>
-      <p class="logline">A white horse among the black. On the far side of the mirror, the smoke is already waiting.</p>
-    </div>
-    <div class="scene-side">
-      <p class="no num" aria-hidden="true">12<span>/12</span></p>
-      <dl class="facts"><dt>Runtime</dt><dd class="num">0:44</dd><dt>Look</dt><dd><ul class="tags"><li>High-Key</li><li>Chromatic</li><li>Threshold</li></ul></dd></dl>
-      <a class="btn primary" href="/films/the-crossing/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound<span class="vh"> — The Crossing</span></a>
-    </div>
-  </article>
+  <section id="films" class="films reveal">
+    <h2 class="section-title reveal">All films</h2>
+    <div class="film-grid" id="filmGrid"></div>
   </section>
 
-  <section class="index" id="index" aria-labelledby="index-h">
-    <h2 id="index-h">All films</h2>
-    <ol>
-      <li><a href="/films/the-password/" data-poster="/v11_poster.jpg"><span class="i-no num">01</span><span class="i-title">The Password</span><span class="i-time num">1:14</span></a></li>
-      <li><a href="/films/what-the-fire-took/" data-poster="/v12_poster.jpg"><span class="i-no num">02</span><span class="i-title">What the Fire Took</span><span class="i-time num">0:34</span></a></li>
-      <li><a href="/films/the-vessel/" data-poster="/v7_poster.jpg"><span class="i-no num">03</span><span class="i-title">The Vessel</span><span class="i-time num">0:43</span></a></li>
-      <li><a href="/films/the-primordial-twins/" data-poster="/v8_poster.jpg"><span class="i-no num">04</span><span class="i-title">The Primordial Twins</span><span class="i-time num">0:58</span></a></li>
-      <li><a href="/films/the-axis/" data-poster="/v9_poster.jpg"><span class="i-no num">05</span><span class="i-title">The Axis</span><span class="i-time num">1:19</span></a></li>
-      <li><a href="/films/through-these-hands/" data-poster="/v6_poster.jpg"><span class="i-no num">06</span><span class="i-title">Through These Hands</span><span class="i-time num">0:58</span></a></li>
-      <li><a href="/films/the-roof-of-the-world/" data-poster="/v3_poster.jpg"><span class="i-no num">07</span><span class="i-title">The Roof of the World</span><span class="i-time num">1:09</span></a></li>
-      <li><a href="/films/the-last-friend/" data-poster="/v10_poster.jpg"><span class="i-no num">08</span><span class="i-title">The Last Friend</span><span class="i-time num">0:52</span></a></li>
-      <li><a href="/films/the-descent/" data-poster="/v1_poster.jpg"><span class="i-no num">09</span><span class="i-title">The Descent</span><span class="i-time num">0:46</span></a></li>
-      <li><a href="/films/the-offering/" data-poster="/v2_poster.jpg"><span class="i-no num">10</span><span class="i-title">The Offering</span><span class="i-time num">0:53</span></a></li>
-      <li><a href="/films/the-inheritance/" data-poster="/v4_poster.jpg"><span class="i-no num">11</span><span class="i-title">The Inheritance</span><span class="i-time num">0:48</span></a></li>
-      <li><a href="/films/the-crossing/" data-poster="/v5_poster.jpg"><span class="i-no num">12</span><span class="i-title">The Crossing</span><span class="i-time num">0:44</span></a></li>
-    </ol>
-    <div class="peek" aria-hidden="true"><img alt=""></div>
+  <section id="about" class="about reveal">
+    <div class="portrait-wrap"><img src="/portrait.jpg" alt="Amirshayan Orfi self-portrait"></div>
+    <div class="about-text">
+      <h2>Directing machines, frame by frame.</h2>
+      <p>I'm Amirshayan Orfi — a generative AI artist and video specialist based in London. I direct generative models the way a filmmaker directs a crew: deliberate lighting, composition, camera movement and pacing, so every sequence reads as authored cinema rather than model output.</p>
+      <div class="method">
+        <h3>The method</h3>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><p>Worldbuilding — Concept · Art direction · World consistency</p></div>
+          <div class="step"><div class="n">02</div><p>Direction — Lighting · Lensing · Continuity</p></div>
+          <div class="step"><div class="n">03</div><p>Motion — Camera movement · Pacing · Frame-level control</p></div>
+          <div class="step"><div class="n">04</div><p>Edit — Colour grade · Sound design · Final finish</p></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="credits" id="credits" aria-labelledby="credits-h">
-    <h2 id="credits-h">Directing machines, frame by frame.</h2>
-    <figure>
-      <div class="arch"><img src="/portrait.jpg" alt="Amirshayan Orfi, self-portrait" width="1088" height="1344" loading="lazy" decoding="async"></div>
-      <figcaption>Self-portrait, 2026</figcaption>
-    </figure>
-    <p class="bio">I'm Amirshayan Orfi — a generative AI artist and video specialist based in London. I direct generative models the way a filmmaker directs a crew: deliberate lighting, composition, camera movement and pacing, so every sequence reads as authored cinema rather than model output. A background in architecture — BSc Architecture, MA Interior Design, and an RICS-accredited MSc — trained the eye that now builds these worlds.</p>
-    <dl class="roll">
-      <div><dt>Based in</dt><dd>London, United Kingdom</dd></div>
-      <div><dt>Status</dt><dd>Available — freelance &amp; full-time roles</dd></div>
-      <div><dt>Right to work</dt><dd>Full UK authorisation</dd></div>
-      <div><dt>Languages</dt><dd>English, Persian</dd></div>
-    </dl>
-    <dl class="roll figures">
-      <div><dt>Self-authored cinematic films</dt><dd class="big num">12</dd></div>
-      <div><dt>LinkedIn connections</dt><dd class="big num">10,000+</dd></div>
-      <div><dt>Weekly impressions</dt><dd class="big num">1,600+</dd></div>
-      <div><dt>Stock footage licensed on Adobe Stock</dt><dd class="big">4K</dd></div>
-    </dl>
-    <div class="method">
-      <p class="lead">The method: a proprietary pipeline built and refined over two years, every frame art-directed, every sequence hand-finished. The tools change constantly; the craft doesn't.</p>
-      <ol class="steps">
-        <li><span class="n num">01</span><h3>Worldbuilding</h3><p>Concept<br>Art direction<br>World consistency</p></li>
-        <li><span class="n num">02</span><h3>Direction</h3><p>Lighting<br>Lensing<br>Continuity</p></li>
-        <li><span class="n num">03</span><h3>Motion</h3><p>Camera movement<br>Pacing<br>Frame-level control</p></li>
-        <li><span class="n num">04</span><h3>Edit</h3><p>Colour grade<br>Sound design<br>Final finish</p></li>
-      </ol>
-    </div>
-    <p class="statement">The tools are new. The instinct — light, rhythm, story — is not.</p>
-  </section>
-
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div>
-      <h2 id="contact-h">Have a world in mind?</h2>
-      <p class="sub">Cinematic AI films for music, brands and campaigns — mood pieces, music visuals, title sequences, brand atmosphere. Directed, graded and scored, not just generated. Every look in these twelve films is available to commission. Based in London with full UK right to work — commissions open.</p>
-    </div>
+  <section id="contact" class="contact reveal">
+    <h2>Have a world in mind?</h2>
+    <p>Cinematic AI films for music, brands and campaigns — mood pieces, music visuals, title sequences, brand atmosphere. Directed, graded and scored, not just generated. Based in London with full UK right to work — commissions open.</p>
     <ul class="links">
-      <li data-contact hidden><a href="#contact"><span class="l">Email</span><span class="d">Commissions and projects</span></a></li>
-      <li><a href="https://www.linkedin.com/in/amirshayanorfi" target="_blank" rel="noopener noreferrer"><span class="l">LinkedIn</span><span class="d">in/amirshayanorfi</span></a></li>
-      <li><a href="https://vimeo.com/amirshayanorfi" target="_blank" rel="noopener noreferrer"><span class="l">Vimeo</span><span class="d">vimeo.com/amirshayanorfi</span></a></li>
-      <li><a href="https://www.instagram.com/amirshayanorfi/" target="_blank" rel="noopener noreferrer"><span class="l">Instagram</span><span class="d">@amirshayanorfi</span></a></li>
+      <li><a href="mailto:amirshayanorfi98@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/amirshayanorfi" target="_blank">LinkedIn</a></li>
+      <li><a href="https://vimeo.com/amirshayanorfi" target="_blank">Vimeo</a></li>
+      <li><a href="https://www.instagram.com/amirshayanorfi/" target="_blank">Instagram</a></li>
     </ul>
   </section>
 </main>
-<footer class="foot"><span>Amirshayan Orfi</span><span>Moving image, London, © 2026</span></footer>
-<script src="/assets/site.js?v=84a1e4ad" defer></script>
+
+<footer>
+  <span>Amirshayan Orfi — Moving image, London, © 2026</span>
+  <div class="socials">
+    <a href="https://www.instagram.com/amirshayanorfi/" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/in/amirshayanorfi" target="_blank">LinkedIn</a>
+    <a href="https://vimeo.com/amirshayanorfi" target="_blank">Vimeo</a>
+  </div>
+</footer>
+
+<script>
+const FILMS=[
+{id:'the-password',poster:'/v11_poster.jpg',title:'The Password',time:'1:14',tags:['Ancient Text','Gold Leaf','Narration'],url:'/films/the-password/'},
+{id:'what-the-fire-took',poster:'/v12_poster.jpg',title:'What the Fire Took',time:'0:34',tags:['Symmetry','Ritual','Cold Fire'],url:'/films/what-the-fire-took/'},
+{id:'the-vessel',poster:'/v7_poster.jpg',title:'The Vessel',time:'0:43',tags:['Low-Key','Drapery','Performance'],url:'/films/the-vessel/'},
+{id:'the-primordial-twins',poster:'/v8_poster.jpg',title:'The Primordial Twins',time:'0:58',tags:['Duality','Allegory','Dusk to Dawn'],url:'/films/the-primordial-twins/'},
+{id:'the-axis',poster:'/v9_poster.jpg',title:'The Axis',time:'1:19',tags:['Stillness','Mysticism','Shifting Worlds'],url:'/films/the-axis/'},
+{id:'through-these-hands',poster:'/v6_poster.jpg',title:'Through These Hands',time:'0:58',tags:['First-Person','One Life','Analog Grade'],url:'/films/through-these-hands/'},
+{id:'the-roof-of-the-world',poster:'/v3_poster.jpg',title:'The Roof of the World',time:'1:09',tags:['Monochrome','Architecture','Atmosphere'],url:'/films/the-roof-of-the-world/'},
+{id:'the-last-friend',poster:'/v10_poster.jpg',title:'The Last Friend',time:'0:52',tags:['Living Painting','Memento Mori','Lamplight'],url:'/films/the-last-friend/'},
+{id:'the-descent',poster:'/v1_poster.jpg',title:'The Descent',time:'0:46',tags:['AI Cinematography','Underwater','Worldbuilding'],url:'/films/the-descent/'},
+{id:'the-offering',poster:'/v2_poster.jpg',title:'The Offering',time:'0:53',tags:['Chiaroscuro','Desert','Character'],url:'/films/the-offering/'},
+{id:'the-inheritance',poster:'/v4_poster.jpg',title:'The Inheritance',time:'0:48',tags:['Gothic','Grayscale','Motion Type'],url:'/films/the-inheritance/'},
+{id:'the-crossing',poster:'/v5_poster.jpg',title:'The Crossing',time:'0:44',tags:['High-Key','Chromatic','Threshold'],url:'/films/the-crossing/'}
+];
+const grid=document.getElementById('filmGrid');
+grid.innerHTML=FILMS.map(f=>`
+<article class="film-card reveal" data-url="${f.url}">
+  <div class="film-poster"><img src="${f.poster}" alt="${f.title}" loading="lazy"><div class="film-glare"></div></div>
+  <div class="film-info">
+    <div class="film-title">${f.title}</div>
+    <div class="film-meta"><span class="num">${f.time}</span></div>
+    <div class="film-tags">${f.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  </div>
+</article>
+`).join('');
+grid.addEventListener('mousemove',e=>{
+  const card=e.target.closest('.film-card');
+  if(!card) return;
+  const r=card.getBoundingClientRect();
+  const x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
+  card.style.transform=`perspective(800px) rotateX(${-((y-cy)/cy)*8}deg) rotateY(${(x-cx)/cx*12}deg) translateY(-4px)`;
+});
+grid.addEventListener('mouseleave',e=>{
+  const card=e.target.closest('.film-card');
+  if(card) card.style.transform='';
+});
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.film-card');
+  if(card&&card.dataset.url) location.href=card.dataset.url;
+});
+const video=document.getElementById('heroVideo'),btn=document.getElementById('playShowreel');
+video.addEventListener('loadedmetadata',()=>video.classList.add('ready'));
+btn.addEventListener('click',()=>video.paused?video.play():video.pause());
+const cursor=document.getElementById('cursor'),glow=document.getElementById('cursor-glow');
+let cx=0,cy=0,gx=0,gy=0;
+window.addEventListener('mousemove',e=>{
+  cx=e.clientX;cy=e.clientY;
+  document.documentElement.style.setProperty('--mx',e.clientX/innerWidth*100+'%');
+  document.documentElement.style.setProperty('--my',e.clientY/innerHeight*100+'%');
+});
+function loop(){
+  gx+=(cx-gx)*0.15;gy+=(cy-gy)*0.15;
+  cursor.style.left=cx+'px';cursor.style.top=cy+'px';
+  glow.style.left=gx+'px';glow.style.top=gy+'px';
+  requestAnimationFrame(loop);
+}
+loop();
+const obs=new IntersectionObserver((ents)=>{
+  ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
 </body>
 </html>
