@@ -25,7 +25,7 @@
   --ink-2:#b9b5ad;
   --ink-3:#6e6a62;
   --gold:#c9a227;
-  --gold-soft:rgba(201,162,39,.12);
+  --gold-soft:rgba(201,162,39,.10);
   --line:rgba(232,228,220,.09);
   --serif:'Cormorant Garamond',Cormorant,'Times New Roman',serif;
   --sans:'Archivo',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
@@ -41,7 +41,7 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   background:
-    radial-gradient(900px 700px at var(--mx,50%) var(--my,50%),rgba(201,162,39,.09),transparent 55%),
+    radial-gradient(900px 700px at var(--mx,50%) var(--my,50%),rgba(201,162,39,.08),transparent 55%),
     var(--bg);
   transition:background .5s ease;
   isolation:isolate;
@@ -87,15 +87,15 @@ nav a:hover{color:var(--gold)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker:hover .track{animation-play-state:paused}
 
-/* Hero */
+/* Hero + Energy button */
 .hero{
-  position:relative;min-height:100svh;padding:calc(64px + 3rem) var(--m) 6rem;
+  position:relative;min-height:100svh;padding:calc(64px + 4rem) var(--m) 6rem;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;overflow:hidden;isolation:isolate;
 }
 .hero::before{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(1100px 900px at 50% 40%,rgba(201,162,39,.06),transparent 60%);
+  background:radial-gradient(1100px 900px at 50% 40%,rgba(201,162,39,.05),transparent 60%);
 }
 .hero h1{
   font:300 clamp(3rem,13vw,11rem)/.86 var(--serif);
@@ -120,30 +120,41 @@ nav a:hover{color:var(--gold)}
 .btn.outline{color:var(--ink)}
 .btn.outline:hover{border-color:var(--gold);color:var(--gold)}
 
-.showreel-wrap{
+/* Energy Button */
+.energy-wrap{
   position:relative;width:min(700px,90vw);aspect-ratio:9/16;background:#000;
   border-radius:30px;overflow:hidden;margin-top:2.5rem;
-  box-shadow:0 50px 140px rgba(0,0,0,.8);
+  box-shadow:0 50px 140px rgba(0,0,0,.8);isolation:isolate;
 }
-.showreel-wrap video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
-.showreel-wrap video.ready{opacity:1}
-.play-btn{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:74px;height:74px;background:var(--gold);color:#050505;border-radius:50%;
-  display:grid;place-items:center;font-size:26px;z-index:5;
-  box-shadow:0 20px 50px rgba(201,162,39,.55);transition:transform .2s,background .2s;
+.energy-video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.energy-video.ready{opacity:1}
+.energy-btn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);
+  width:86px;height:86px;background:radial-gradient(circle at 30% 30%,#fff,var(--gold));
+  color:#050505;border-radius:50%;display:grid;place-items:center;font-size:28px;z-index:10;
+  box-shadow:0 0 40px rgba(201,162,39,.7),0 20px 60px rgba(0,0,0,.6);
+  transition:transform .4s var(--lamp),box-shadow .3s;
+  cursor:pointer;
 }
-.play-btn:hover{transform:translate(-50%,-50%) scale(1.15);background:#fff}
+.energy-btn:active{transform:translate(-50%,-50%) scale(.9)}
+.energy-btn.exploding{animation:none;transform:translate(-50%,-50%) scale(0);opacity:0}
+.energy-glow{
+  position:absolute;inset:0;border-radius:30px;
+  background:radial-gradient(circle at var(--bx,50%) var(--by,50%),rgba(201,162,39,.15),transparent 60%);
+  opacity:0;transition:opacity .6s;
+}
+.energy-wrap:hover .energy-glow{opacity:1}
 
-/* Sections */
-section{padding:9rem var(--m) 7rem}
-.section-title{
-  font:300 clamp(2.25rem,5vw,3.75rem)/1 var(--serif);
-  margin-bottom:3rem;letter-spacing:-.015em;
-  text-align:center;
+/* Explosion Canvas */
+#explosionCanvas{
+  position:fixed;inset:0;z-index:45;pointer-events:none;display:none;
 }
 
-/* Films grid */
+/* Reveal content (films grid appears after explosion) */
+#reveal-content{
+  opacity:0;transform:scale(.6);pointer-events:none;transition:opacity 1s var(--lamp),transform 1s var(--lamp);
+}
+#reveal-content.visible{opacity:1;transform:scale(1);pointer-events:auto}
 .film-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
   gap:clamp(1.5rem,3vw,3rem);
@@ -180,7 +191,12 @@ section{padding:9rem var(--m) 7rem}
   border-radius:999px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;
 }
 
-/* Reveal on scroll */
+/* Sections */
+section{padding:9rem var(--m) 7rem}
+.section-title{
+  font:300 clamp(2.25rem,5vw,3.75rem)/1 var(--serif);
+  margin-bottom:3rem;letter-spacing:-.015em;text-align:center;
+}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--lamp),transform .85s var(--lamp)}
 .reveal.active{opacity:1;transform:translateY(0)}
 .reveal-delay{transition-delay:.15s}
@@ -204,48 +220,18 @@ section{padding:9rem var(--m) 7rem}
 .about-text p{
   color:var(--ink-2);font-size:1.12rem;line-height:1.75;margin-bottom:1.6rem;max-width:42rem;
 }
-.method h3{
-  font:300 1.5rem/1.2 var(--serif);margin-bottom:1rem;
-}
+.method h3{font:300 1.5rem/1.2 var(--serif);margin-bottom:1rem}
 .steps{display:grid;gap:1.6rem}
 .step{padding-left:2rem;border-left:2px solid var(--line)}
 .step .n{font:700 1.25rem/1 var(--sans);color:var(--gold);margin-bottom:.3rem}
 .step p{font-size:.92rem;color:var(--ink-2);line-height:1.7}
 
-/* AI Experiments & Commercial Work grids */
-.work-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:clamp(1.5rem,3vw,3rem);
-}
-.work-card{
-  position:relative;background:var(--panel);border:1px solid var(--line);
-  border-radius:26px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;
-}
-.work-card:hover{border-color:rgba(201,162,39,.45);transform:translateY(-4px);transition:transform .3s,border-color .3s}
-.work-media{width:100%;height:100%;background:#000;overflow:hidden;position:relative}
-.work-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--lamp)}
-.work-card:hover .work-media img{transform:scale(1.05)}
-.work-media video{width:100%;height:100%;object-fit:cover}
-.work-overlay{
-  position:absolute;inset:0;background:linear-gradient(to top,#050505,transparent);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
-  opacity:0;transition:opacity .3s;
-}
-.work-card:hover .work-overlay{opacity:1}
-.work-title{font:300 clamp(1.25rem,2vw,1.5rem)/1.1 var(--serif);color:#fff;margin-bottom:.2rem}
-.work-sub{font-size:.8rem;color:var(--ink-2);}
-
 /* Contact */
 .contact{
   padding:9rem var(--m) 5rem;text-align:center;max-width:48rem;margin:0 auto;
 }
-.contact h2{
-  font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);
-  margin-bottom:1.5rem;
-}
-.contact p{
-  color:var(--ink-2);max-width:34rem;margin:0 auto 2.5rem;line-height:1.8;
-}
+.contact h2{font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);margin-bottom:1.5rem}
+.contact p{color:var(--ink-2);max-width:34rem;margin:0 auto 2.5rem;line-height:1.8}
 .contact .links{list-style:none;display:flex;flex-direction:column;gap:1rem}
 .contact .links a{
   font:300 1.5rem/1.2 var(--serif);
@@ -286,8 +272,6 @@ footer{
   <nav><ul>
     <li><a href="#films">Films</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#experiments">AI Experiments</a></li>
-    <li><a href="#commercial">Commercial Work</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
   <div class="counter">01 / 12</div>
@@ -311,64 +295,23 @@ footer{
       <a href="#films" class="btn primary">Watch the films</a>
       <a href="#contact" class="btn outline">Start a project</a>
     </div>
-    <div class="showreel-wrap">
-      <video id="heroVideo" muted loop playsinline preload="none" poster="/showreel_poster.jpg">
+    <div class="energy-wrap">
+      <video class="energy-video" id="energyVideo" muted loop playsinline preload="none" poster="/showreel_poster.jpg">
         <source src="/showreel.mp4" type="video/mp4">
       </video>
-      <button class="play-btn" id="playShowreel">▶</button>
+      <div class="energy-glow" id="energyGlow"></div>
+      <button class="energy-btn" id="energyBtn">▶</button>
     </div>
   </section>
 
-  <section id="films" class="films reveal">
+  <canvas id="explosionCanvas"></canvas>
+
+  <section id="films" class="films reveal" id="reveal-content">
     <h2 class="section-title reveal">All films</h2>
     <div class="film-grid" id="filmGrid"></div>
   </section>
 
-  <section id="experiments" class="reveal reveal-delay">
-    <h2 class="section-title reveal">AI Experiments</h2>
-    <div class="work-grid">
-      <article class="work-card reveal">
-        <div class="work-media"><img src="/v1_poster.jpg" alt="AI Experiment" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Descent</div><div class="work-sub">AI Cinematography · Underwater</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v2_poster.jpg" alt="AI Experiment" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Offering</div><div class="work-sub">Chiaroscuro · Desert · Character</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v4_poster.jpg" alt="AI Experiment" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Inheritance</div><div class="work-sub">Gothic · Grayscale · Motion Type</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v5_poster.jpg" alt="AI Experiment" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Crossing</div><div class="work-sub">High-Key · Chromatic · Threshold</div></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="commercial" class="reveal reveal-delay">
-    <h2 class="section-title reveal">Commercial Work</h2>
-    <div class="work-grid">
-      <article class="work-card reveal">
-        <div class="work-media"><img src="/v7_poster.jpg" alt="Commercial Work" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Vessel</div><div class="work-sub">Low-Key · Drapery · Performance</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v9_poster.jpg" alt="Commercial Work" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Axis</div><div class="work-sub">Stillness · Mysticism · Shifting Worlds</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v3_poster.jpg" alt="Commercial Work" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Roof of the World</div><div class="work-sub">Monochrome · Architecture · Atmosphere</div></div>
-      </article>
-      <article class="work-card reveal reveal-delay">
-        <div class="work-media"><img src="/v10_poster.jpg" alt="Commercial Work" loading="lazy"></div>
-        <div class="work-overlay"><div class="work-title">The Last Friend</div><div class="work-sub">Living Painting · Memento Mori · Lamplight</div></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="about" class="about reveal">
+  <section id="about" class="about reveal reveal-delay">
     <div class="portrait-wrap"><img src="/portrait.jpg" alt="Amirshayan Orfi self-portrait"></div>
     <div class="about-text">
       <h2>Directing machines, frame by frame.</h2>
@@ -385,7 +328,7 @@ footer{
     </div>
   </section>
 
-  <section id="contact" class="contact reveal">
+  <section id="contact" class="contact reveal reveal-delay">
     <h2>Have a world in mind?</h2>
     <p>Cinematic AI films for music, brands and campaigns — mood pieces, music visuals, title sequences, brand atmosphere. Directed, graded and scored, not just generated. Based in London with full UK right to work — commissions open.</p>
     <ul class="links">
@@ -407,7 +350,7 @@ footer{
 </footer>
 
 <script>
-/* ---------- Data (12 films) ---------- */
+/* ---------- 12 films data ---------- */
 const FILMS=[
   {id:'the-password',poster:'/v11_poster.jpg',title:'The Password',time:'1:14',tags:['Ancient Text','Gold Leaf','Narration'],url:'/films/the-password/'},
   {id:'what-the-fire-took',poster:'/v12_poster.jpg',title:'What the Fire Took',time:'0:34',tags:['Symmetry','Ritual','Cold Fire'],url:'/films/what-the-fire-took/'},
@@ -456,17 +399,110 @@ grid.addEventListener('click',e=>{
   if(card&&card.dataset.url) location.href=card.dataset.url;
 });
 
-/* ---------- Hero video ---------- */
-const video=document.getElementById('heroVideo');
-const btn=document.getElementById('playShowreel');
-video.addEventListener('loadedmetadata',()=>video.classList.add('ready'));
-btn.addEventListener('click',()=>{
-  if(video.paused) video.play(); else video.pause();
-});
-video.addEventListener('play',()=>btn.style.opacity='0');
-video.addEventListener('pause',()=>btn.style.opacity='1');
+/* ---------- Energy video ---------- */
+const energyVideo=document.getElementById('energyVideo');
+energyVideo.addEventListener('loadedmetadata',()=>energyVideo.classList.add('ready'));
 
-/* ---------- Custom cursor + ambient follow ---------- */
+/* ---------- Explosion Canvas ---------- */
+const canvas=document.getElementById('explosionCanvas');
+const ctx=canvas.getContext('2d');
+let width,height,particles=[],exploding=false,explodeStart=0;
+function resize(){width=canvas.width=innerWidth;height=canvas.height=innerHeight;}
+window.addEventListener('resize',resize);resize();
+
+class Particle{
+  constructor(x,y){
+    this.x=x;this.y=y;
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*12+4;
+    this.vx=Math.cos(angle)*speed;
+    this.vy=Math.sin(angle)*speed;
+    this.life=1;
+    this.decay=Math.random()*0.015+0.008;
+    this.size=Math.random()*6+2;
+    const c=Math.random()>0.5?'#c9a227':'#fff';
+    this.color=c;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    this.vy+=0.15; // gravity
+    this.life-=this.decay;
+    this.size*=0.96;
+  }
+  draw(){
+    ctx.globalAlpha=this.life;
+    ctx.fillStyle=this.color;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();
+  }
+}
+
+function triggerExplosion(cx,cy){
+  exploding=true;explodeStart=performance.now();
+  canvas.style.display='block';
+  particles=[];
+  for(let i=0;i<90;i++) particles.push(new Particle(cx,cy));
+}
+
+function animateExplosion(t){
+  if(!exploding) return;
+  ctx.clearRect(0,0,width,height);
+  let alive=false;
+  particles.forEach(p=>{
+    p.update();p.draw();
+    if(p.life>0) alive=true;
+  });
+  if(alive) requestAnimationFrame(animateExplosion);
+  else{
+    exploding=false;
+    canvas.style.display='none';
+    ctx.clearRect(0,0,width,height);
+    // reveal films
+    const reveal=document.getElementById('reveal-content');
+    reveal.classList.add('visible');
+    // scroll a bit to show content
+    window.scrollTo({top:window.innerHeight*0.9,behavior:'smooth'});
+  }
+}
+
+/* ---------- Scroll logic: energy approaches then explodes ---------- */
+const energyBtn=document.getElementById('energyBtn');
+const energyWrap=document.querySelector('.energy-wrap');
+let hasExploded=false;
+
+window.addEventListener('scroll',()=>{
+  const scrolled=window.scrollY;
+  const wh=window.innerHeight;
+
+  // Energy approaches: scale up slightly as we scroll down
+  if(!hasExploded){
+    const approach=Math.min(scrolled/wh,1);
+    energyBtn.style.transform=`translate(-50%,-50%) scale(${1+approach*0.35})`;
+    document.documentElement.style.setProperty('--mx',(event?event.clientX:innerWidth/2)/innerWidth*100+'%');
+    document.documentElement.style.setProperty('--my',(event?event.clientY:innerHeight/2)/innerHeight*100+'%');
+
+    // Explode when user has scrolled about 50% of viewport OR clicks button
+    const shouldExplode = scrolled > wh*0.55;
+    if(shouldExplode && !hasExploded){
+      hasExploded=true;
+      energyBtn.classList.add('exploding');
+      const r=energyWrap.getBoundingClientRect();
+      triggerExplosion(r.left+r.width/2, r.top+r.height/2);
+      requestAnimationFrame(animateExplosion);
+    }
+  }
+}, {passive:true});
+
+energyBtn.addEventListener('click',()=>{
+  if(!hasExploded){
+    hasExploded=true;
+    energyBtn.classList.add('exploding');
+    const r=energyWrap.getBoundingClientRect();
+    triggerExplosion(r.left+r.width/2, r.top+r.height/2);
+    requestAnimationFrame(animateExplosion);
+  }
+});
+
+/* ---------- Custom cursor ---------- */
 const cursor=document.getElementById('cursor');
 const glow=document.getElementById('cursor-glow');
 let cx=0,cy=0,gx=0,gy=0;
@@ -483,7 +519,7 @@ function loop(){
 }
 loop();
 
-/* ---------- Scroll reveal ---------- */
+/* ---------- Scroll reveal for remaining sections ---------- */
 const obs=new IntersectionObserver((ents)=>{
   ents.forEach(en=>{
     if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}
