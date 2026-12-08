@@ -87,7 +87,7 @@ nav a:hover{color:var(--gold)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker:hover .track{animation-play-state:paused}
 
-/* Hero + Energy button */
+/* Hero */
 .hero{
   position:relative;min-height:100svh;padding:calc(64px + 4rem) var(--m) 6rem;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -120,7 +120,7 @@ nav a:hover{color:var(--gold)}
 .btn.outline{color:var(--ink)}
 .btn.outline:hover{border-color:var(--gold);color:var(--gold)}
 
-/* Energy Button */
+/* Energy button + showreel */
 .energy-wrap{
   position:relative;width:min(700px,90vw);aspect-ratio:9/16;background:#000;
   border-radius:30px;overflow:hidden;margin-top:2.5rem;
@@ -137,7 +137,7 @@ nav a:hover{color:var(--gold)}
   cursor:pointer;
 }
 .energy-btn:active{transform:translate(-50%,-50%) scale(.9)}
-.energy-btn.exploding{animation:none;transform:translate(-50%,-50%) scale(0);opacity:0}
+.energy-btn.exploding{transform:translate(-50%,-50%) scale(0);opacity:0}
 .energy-glow{
   position:absolute;inset:0;border-radius:30px;
   background:radial-gradient(circle at var(--bx,50%) var(--by,50%),rgba(201,162,39,.15),transparent 60%);
@@ -145,16 +145,25 @@ nav a:hover{color:var(--gold)}
 }
 .energy-wrap:hover .energy-glow{opacity:1}
 
-/* Explosion Canvas */
+/* Explosion canvas */
 #explosionCanvas{
   position:fixed;inset:0;z-index:45;pointer-events:none;display:none;
 }
 
-/* Reveal content (films grid appears after explosion) */
+/* Reveal content */
 #reveal-content{
   opacity:0;transform:scale(.6);pointer-events:none;transition:opacity 1s var(--lamp),transform 1s var(--lamp);
 }
 #reveal-content.visible{opacity:1;transform:scale(1);pointer-events:auto}
+
+/* Sections */
+section{padding:9rem var(--m) 7rem}
+.section-title{
+  font:300 clamp(2.25rem,5vw,3.75rem)/1 var(--serif);
+  margin-bottom:3rem;letter-spacing:-.015em;text-align:center;
+}
+
+/* Films grid */
 .film-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
   gap:clamp(1.5rem,3vw,3rem);
@@ -191,12 +200,7 @@ nav a:hover{color:var(--gold)}
   border-radius:999px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;
 }
 
-/* Sections */
-section{padding:9rem var(--m) 7rem}
-.section-title{
-  font:300 clamp(2.25rem,5vw,3.75rem)/1 var(--serif);
-  margin-bottom:3rem;letter-spacing:-.015em;text-align:center;
-}
+/* Scroll reveal */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--lamp),transform .85s var(--lamp)}
 .reveal.active{opacity:1;transform:translateY(0)}
 .reveal-delay{transition-delay:.15s}
@@ -406,7 +410,7 @@ energyVideo.addEventListener('loadedmetadata',()=>energyVideo.classList.add('rea
 /* ---------- Explosion Canvas ---------- */
 const canvas=document.getElementById('explosionCanvas');
 const ctx=canvas.getContext('2d');
-let width,height,particles=[],exploding=false,explodeStart=0;
+let width,height,particles=[],exploding=false;
 function resize(){width=canvas.width=innerWidth;height=canvas.height=innerHeight;}
 window.addEventListener('resize',resize);resize();
 
@@ -420,12 +424,11 @@ class Particle{
     this.life=1;
     this.decay=Math.random()*0.015+0.008;
     this.size=Math.random()*6+2;
-    const c=Math.random()>0.5?'#c9a227':'#fff';
-    this.color=c;
+    this.color=Math.random()>0.5?'#c9a227':'#fff';
   }
   update(){
     this.x+=this.vx;this.y+=this.vy;
-    this.vy+=0.15; // gravity
+    this.vy+=0.15;
     this.life-=this.decay;
     this.size*=0.96;
   }
@@ -437,13 +440,14 @@ class Particle{
 }
 
 function triggerExplosion(cx,cy){
-  exploding=true;explodeStart=performance.now();
+  exploding=true;
   canvas.style.display='block';
   particles=[];
   for(let i=0;i<90;i++) particles.push(new Particle(cx,cy));
+  requestAnimationFrame(animateExplosion);
 }
 
-function animateExplosion(t){
+function animateExplosion(){
   if(!exploding) return;
   ctx.clearRect(0,0,width,height);
   let alive=false;
@@ -456,11 +460,9 @@ function animateExplosion(t){
     exploding=false;
     canvas.style.display='none';
     ctx.clearRect(0,0,width,height);
-    // reveal films
     const reveal=document.getElementById('reveal-content');
     reveal.classList.add('visible');
-    // scroll a bit to show content
-    window.scrollTo({top:window.innerHeight*0.9,behavior:'smooth'});
+    window.scrollTo({top:window.innerHeight*0.85,behavior:'smooth'});
   }
 }
 
@@ -470,25 +472,17 @@ const energyWrap=document.querySelector('.energy-wrap');
 let hasExploded=false;
 
 window.addEventListener('scroll',()=>{
+  if(hasExploded) return;
   const scrolled=window.scrollY;
   const wh=window.innerHeight;
+  const approach=Math.min(scrolled/wh,1);
+  energyBtn.style.transform=`translate(-50%,-50%) scale(${1+approach*0.35})`;
 
-  // Energy approaches: scale up slightly as we scroll down
-  if(!hasExploded){
-    const approach=Math.min(scrolled/wh,1);
-    energyBtn.style.transform=`translate(-50%,-50%) scale(${1+approach*0.35})`;
-    document.documentElement.style.setProperty('--mx',(event?event.clientX:innerWidth/2)/innerWidth*100+'%');
-    document.documentElement.style.setProperty('--my',(event?event.clientY:innerHeight/2)/innerHeight*100+'%');
-
-    // Explode when user has scrolled about 50% of viewport OR clicks button
-    const shouldExplode = scrolled > wh*0.55;
-    if(shouldExplode && !hasExploded){
-      hasExploded=true;
-      energyBtn.classList.add('exploding');
-      const r=energyWrap.getBoundingClientRect();
-      triggerExplosion(r.left+r.width/2, r.top+r.height/2);
-      requestAnimationFrame(animateExplosion);
-    }
+  if(scrolled > wh*0.55){
+    hasExploded=true;
+    energyBtn.classList.add('exploding');
+    const r=energyWrap.getBoundingClientRect();
+    triggerExplosion(r.left+r.width/2, r.top+r.height/2);
   }
 }, {passive:true});
 
@@ -498,7 +492,6 @@ energyBtn.addEventListener('click',()=>{
     energyBtn.classList.add('exploding');
     const r=energyWrap.getBoundingClientRect();
     triggerExplosion(r.left+r.width/2, r.top+r.height/2);
-    requestAnimationFrame(animateExplosion);
   }
 });
 
@@ -519,7 +512,7 @@ function loop(){
 }
 loop();
 
-/* ---------- Scroll reveal for remaining sections ---------- */
+/* ---------- Scroll reveal ---------- */
 const obs=new IntersectionObserver((ents)=>{
   ents.forEach(en=>{
     if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}
