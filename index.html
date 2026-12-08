@@ -6,17 +6,27 @@
 <title>Amirshayan Orfi — AI Artist · Video Creator · Motion Designer</title>
 <meta name="description" content="Amirshayan Orfi builds cinematic worlds with AI — directed, graded and cut by hand.">
 <link rel="canonical" href="https://www.amirshayanorfi.com/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amirshayan Orfi">
+<meta property="og:url" content="https://www.amirshayanorfi.com/">
+<meta property="og:title" content="Amirshayan Orfi — AI Artist · Video Creator · Motion Designer">
+<meta property="og:description" content="Amirshayan Orfi builds cinematic worlds with AI — directed, graded and cut by hand.">
+<meta property="og:image" content="https://www.amirshayanorfi.com/v11_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cpath d='M10 27V14a6 6 0 0 1 12 0v13' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
-  --bg:#040404;
-  --ink:#ece9e2;
-  --ink-2:#a9a69f;
-  --ink-3:#7d7a73;
-  --gold:#d4af37;
-  --line:rgba(236,233,226,.12);
+  --bg:#050505;
+  --panel:#0a0a0a;
+  --ink:#e8e4dc;
+  --ink-2:#b9b5ad;
+  --ink-3:#6e6a62;
+  --gold:#c9a227;
+  --gold-soft:rgba(201,162,39,.12);
+  --line:rgba(232,228,220,.09);
   --serif:'Cormorant Garamond',Cormorant,'Times New Roman',serif;
   --sans:'Archivo',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
   --m:clamp(20px,3.4vw,52px);
@@ -24,108 +34,276 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;color-scheme:dark}
-body{min-height:100svh;color:var(--ink);font:350 1.0625rem/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{
+  min-height:100svh;
+  color:var(--ink);
+  font:350 1.0625rem/1.65 var(--sans);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 700px at var(--mx,50%) var(--my,50%),rgba(201,162,39,.09),transparent 55%),
+    var(--bg);
+  transition:background .5s ease;
+  isolation:isolate;
+}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
-.skip{position:fixed;left:var(--m);top:-4rem;z-index:100;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:999px;font-size:.875rem;text-decoration:none}
+.skip{
+  position:fixed;left:var(--m);top:-4rem;z-index:100;
+  background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:999px;
+  font-size:.875rem;text-decoration:none;
+}
 .skip:focus{top:.75rem}
-#cursor,#cursor-glow{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);}
-#cursor{width:10px;height:10px;background:var(--gold);opacity:0;transition:opacity .2s}
-#cursor-glow{width:40px;height:40px;border:1px solid var(--gold);opacity:0;mix-blend-mode:difference}
-body:not(.touch-device) #cursor,body:not(.touch-device) #cursor-glow{opacity:1}
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 600px at var(--mx,50%) var(--my,50%),rgba(212,175,55,.12),transparent 60%),#040404;transition:background .4s ease}
-header{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:linear-gradient(to bottom,rgba(4,4,4,.6),transparent);backdrop-filter:blur(6px)}
+
+/* Custom cursor */
+#cursor,#cursor-glow{
+  position:fixed;z-index:10000;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+#cursor{width:12px;height:12px;background:var(--gold);opacity:0;transition:opacity .2s,transform .1s}
+#cursor-glow{width:64px;height:64px;border:1px solid var(--gold);opacity:0;mix-blend-mode:difference}
+body:not(.touch-device) #cursor,
+body:not(.touch-device) #cursor-glow{opacity:1}
+
+/* Header */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:60;height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);
+  background:linear-gradient(to bottom,rgba(5,5,5,.65),transparent);
+  backdrop-filter:blur(8px);
+}
 .logo{font:500 1.25rem/1 var(--serif);letter-spacing:.02em;cursor:pointer}
 nav ul{display:flex;gap:clamp(1rem,2.4vw,2rem);list-style:none;font-size:.875rem}
 nav a{color:var(--ink-2);transition:color .2s}
 nav a:hover{color:var(--gold)}
 .counter{font-size:.75rem;color:var(--ink-3);min-width:4.5em;text-align:right}
-.ticker{overflow:hidden;background:#0a0a0a;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
-.track{display:flex;gap:3rem;animation:marquee 25s linear infinite}
-.track span{font:700 .85rem/1 var(--sans);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+
+/* Ticker */
+.ticker{overflow:hidden;background:#070707;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0}
+.track{display:flex;gap:3rem;animation:marquee 28s linear infinite}
+.track span{font:700 .8rem/1 var(--sans);color:var(--ink-3);text-transform:uppercase;letter-spacing:.09em;white-space:nowrap}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker:hover .track{animation-play-state:paused}
-.hero{position:relative;min-height:100svh;padding:calc(64px + 2rem) var(--m) 4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.hero .showreel-wrap{position:relative;width:min(720px,92vw);aspect-ratio:9/16;background:#000;border-radius:24px;overflow:hidden;margin-top:2.5rem;box-shadow:0 40px 80px rgba(0,0,0,.6)}
-.hero video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.hero video.ready{opacity:1}
-.play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:var(--gold);color:#040404;border-radius:50%;display:grid;place-items:center;font-size:22px;z-index:4;box-shadow:0 10px 30px rgba(212,175,55,.45);transition:transform .2s,background .2s}
-.play-btn:hover{transform:translate(-50%,-50%) scale(1.1);background:#fff}
-.hero h1{font:300 clamp(4rem,14vw,12rem)/.92 var(--serif);letter-spacing:-.02em;line-height:1;display:flex;gap:.5rem}
+
+/* Hero */
+.hero{
+  position:relative;min-height:100svh;padding:calc(64px + 3rem) var(--m) 6rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;isolation:isolate;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(1100px 900px at 50% 40%,rgba(201,162,39,.06),transparent 60%);
+}
+.hero h1{
+  font:300 clamp(3rem,13vw,11rem)/.86 var(--serif);
+  letter-spacing:-.025em;line-height:1;display:flex;gap:.6rem;margin-bottom:1rem;
+}
 .hero h1 span{display:inline-block}
-.hero .role{color:var(--ink-2);font-size:.95rem;margin-top:.75rem;max-width:34rem}
-.hero .tag{font:italic 300 clamp(1.4rem,2vw,2rem)/1.2 var(--serif);margin-top:.5rem}
-.hero-actions{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.5rem;border-radius:999px;font-size:.95rem;border:1px solid var(--line);transition:all .2s}
-.btn.primary{background:var(--gold);color:#040404;border-color:var(--gold)}
-.btn.primary:hover{background:#fff;border-color:#fff}
+.hero .role{
+  color:var(--ink-2);font-size:1rem;margin-bottom:.5rem;max-width:36rem;
+}
+.hero .tag{
+  font:italic 300 clamp(1.3rem,2vw,1.9rem)/1.25 var(--serif);
+  margin-bottom:1.75rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;
+  border-radius:999px;font-size:.95rem;border:1px solid var(--line);
+  transition:all .25s var(--lamp);
+}
+.btn.primary{background:var(--gold);color:#050505;border-color:var(--gold)}
+.btn.primary:hover{background:#fff;color:#050505;border-color:#fff}
 .btn.outline{color:var(--ink)}
 .btn.outline:hover{border-color:var(--gold);color:var(--gold)}
-.films{padding:8rem var(--m) 6rem}
-.section-title{font:300 clamp(2.5rem,5vw,4rem)/1 var(--serif);margin-bottom:3rem;letter-spacing:-.01em}
-.film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(1.5rem,3vw,3rem)}
-.film-card{position:relative;background:#0e0e0e;border:1px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;transition:transform .4s var(--lamp),border-color .3s;transform-style:preserve-3d;perspective:1000px}
-.film-card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(212,175,55,.5)}
-.film-poster{position:relative;width:100%;height:340px;overflow:hidden}
-.film-poster img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--lamp)}
-.film-card:hover .film-poster img{transform:scale(1.05)}
-.film-glare{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0),rgba(212,175,55,.06),rgba(255,255,255,0));transform:translateX(-100%);transition:transform .6s}
-.film-card:hover .film-glare{transform:translateX(100%)}
+
+.showreel-wrap{
+  position:relative;width:min(700px,90vw);aspect-ratio:9/16;background:#000;
+  border-radius:30px;overflow:hidden;margin-top:2.5rem;
+  box-shadow:0 50px 140px rgba(0,0,0,.8);
+}
+.showreel-wrap video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.showreel-wrap video.ready{opacity:1}
+.play-btn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:74px;height:74px;background:var(--gold);color:#050505;border-radius:50%;
+  display:grid;place-items:center;font-size:26px;z-index:5;
+  box-shadow:0 20px 50px rgba(201,162,39,.55);transition:transform .2s,background .2s;
+}
+.play-btn:hover{transform:translate(-50%,-50%) scale(1.15);background:#fff}
+
+/* Sections */
+section{padding:9rem var(--m) 7rem}
+.section-title{
+  font:300 clamp(2.25rem,5vw,3.75rem)/1 var(--serif);
+  margin-bottom:3rem;letter-spacing:-.015em;
+  text-align:center;
+}
+
+/* Films grid */
+.film-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:clamp(1.5rem,3vw,3rem);
+}
+.film-card{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:26px;overflow:hidden;cursor:pointer;
+  transition:transform .5s var(--lamp),border-color .3s;
+  transform-style:preserve-3d;perspective:900px;
+}
+.film-card:hover{
+  transform:translateY(-8px) scale(1.015);border-color:rgba(201,162,39,.45);
+}
+.film-poster{
+  position:relative;width:100%;height:320px;overflow:hidden;
+}
+.film-poster img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--lamp)}
+.film-card:hover .film-poster img{transform:scale(1.07)}
+.film-glare{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(201,162,39,.08),transparent);
+  transform:translateX(-110%);transition:transform .7s;
+}
+.film-card:hover .film-glare{transform:translateX(110%)}
 .film-info{padding:1.5rem}
-.film-title{font:300 clamp(1.25rem,2vw,1.5rem)/1.1 var(--serif);margin-bottom:.4rem;letter-spacing:-.01em}
+.film-title{
+  font:300 clamp(1.2rem,2vw,1.5rem)/1.1 var(--serif);
+  margin-bottom:.35rem;letter-spacing:-.01em;
+}
 .film-meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.8rem;flex-wrap:wrap}
-.film-tags{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
-.film-tags span{font-size:.7rem;border:1px solid var(--line);padding:.15rem .5rem;border-radius:999px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--lamp),transform .8s var(--lamp)}
+.film-tags{display:flex;gap:.4rem;margin-top:.7rem;flex-wrap:wrap}
+.film-tags span{
+  font-size:.68rem;border:1px solid var(--line);padding:.12rem .45rem;
+  border-radius:999px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;
+}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--lamp),transform .85s var(--lamp)}
 .reveal.active{opacity:1;transform:translateY(0)}
-.about{padding:10rem var(--m) 6rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.portrait-wrap{width:min(400px,100%);aspect-ratio:1088/1344;border-radius:32px;overflow:hidden;border:1px solid var(--line)}
-.portrait-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2);transition:filter .5s}
+.reveal-delay{transition-delay:.15s}
+
+/* About */
+.about{
+  padding:10rem var(--m) 7rem;display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.portrait-wrap{
+  width:min(440px,100%);aspect-ratio:1088/1344;border-radius:34px;
+  overflow:hidden;border:1px solid var(--line);position:relative;
+}
+.portrait-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:filter .6s}
 .portrait-wrap:hover img{filter:grayscale(0)}
-.about-text{max-width:42rem}
-.about-text h2{font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);margin-bottom:1.5rem;letter-spacing:-.01em}
-.about-text p{color:var(--ink-2);font-size:1.1rem;line-height:1.7;margin-bottom:1.5rem;max-width:36rem}
-.method{margin-top:3rem}
-.method h3{font:300 1.5rem/1.2 var(--serif);margin-bottom:1rem}
-.steps{display:grid;gap:1.5rem}
+.about-text{max-width:46rem}
+.about-text h2{
+  font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);
+  margin-bottom:1.5rem;letter-spacing:-.015em;
+}
+.about-text p{
+  color:var(--ink-2);font-size:1.12rem;line-height:1.75;margin-bottom:1.6rem;max-width:42rem;
+}
+.method h3{
+  font:300 1.5rem/1.2 var(--serif);margin-bottom:1rem;
+}
+.steps{display:grid;gap:1.6rem}
 .step{padding-left:2rem;border-left:2px solid var(--line)}
-.step .n{font:700 1.2rem/1 var(--sans);color:var(--gold);margin-bottom:.25rem}
-.step p{font-size:.9rem;color:var(--ink-2);line-height:1.6}
-.contact{padding:8rem var(--m) 5rem;text-align:center;max-width:46rem;margin:0 auto}
-.contact h2{font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);margin-bottom:1.5rem}
-.contact p{color:var(--ink-2);max-width:34rem;margin:0 auto 2rem;line-height:1.7}
+.step .n{font:700 1.25rem/1 var(--sans);color:var(--gold);margin-bottom:.3rem}
+.step p{font-size:.92rem;color:var(--ink-2);line-height:1.7}
+
+/* AI Experiments & Commercial Work grids */
+.work-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:clamp(1.5rem,3vw,3rem);
+}
+.work-card{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:26px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;
+}
+.work-card:hover{border-color:rgba(201,162,39,.45);transform:translateY(-4px);transition:transform .3s,border-color .3s}
+.work-media{width:100%;height:100%;background:#000;overflow:hidden;position:relative}
+.work-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--lamp)}
+.work-card:hover .work-media img{transform:scale(1.05)}
+.work-media video{width:100%;height:100%;object-fit:cover}
+.work-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,#050505,transparent);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+  opacity:0;transition:opacity .3s;
+}
+.work-card:hover .work-overlay{opacity:1}
+.work-title{font:300 clamp(1.25rem,2vw,1.5rem)/1.1 var(--serif);color:#fff;margin-bottom:.2rem}
+.work-sub{font-size:.8rem;color:var(--ink-2);}
+
+/* Contact */
+.contact{
+  padding:9rem var(--m) 5rem;text-align:center;max-width:48rem;margin:0 auto;
+}
+.contact h2{
+  font:300 clamp(2.5rem,5vw,4rem)/1.05 var(--serif);
+  margin-bottom:1.5rem;
+}
+.contact p{
+  color:var(--ink-2);max-width:34rem;margin:0 auto 2.5rem;line-height:1.8;
+}
 .contact .links{list-style:none;display:flex;flex-direction:column;gap:1rem}
-.contact .links a{font:300 1.5rem/1.2 var(--serif);border-bottom:1px solid var(--line);padding-bottom:.4rem;color:var(--ink-2);transition:color .2s,border-color .2s}
+.contact .links a{
+  font:300 1.5rem/1.2 var(--serif);
+  border-bottom:1px solid var(--line);padding-bottom:.5rem;
+  color:var(--ink-2);transition:color .2s,border-color .2s;
+}
 .contact .links a:hover{color:var(--gold);border-color:var(--gold)}
-footer{padding:3rem var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;color:var(--ink-3);flex-wrap:wrap}
+
+/* Footer */
+footer{
+  padding:3.5rem var(--m);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:1rem;
+  font-size:.75rem;color:var(--ink-3);flex-wrap:wrap;
+}
 .socials{display:flex;gap:1rem}
 .socials a{color:var(--ink-3);transition:color .2s}
 .socials a:hover{color:var(--gold)}
+
 @media(max-width:899px){
   .about{grid-template-columns:1fr}
-  .hero h1{font-size:clamp(2.5rem,10vw,6rem)}
-  .film-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .hero h1{font-size:clamp(2.2rem,10vw,5.5rem)}
+  .film-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .track{animation:none}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-<body class="">
-<div id="cursor"></div><div id="cursor-glow"></div>
-<div class="ambient"></div>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-glow"></div>
 
 <header>
   <div class="logo">Amirshayan Orfi</div>
-  <nav><ul><li><a href="#films">Films</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <nav><ul>
+    <li><a href="#films">Films</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experiments">AI Experiments</a></li>
+    <li><a href="#commercial">Commercial Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
   <div class="counter">01 / 12</div>
 </header>
 
 <div class="ticker"><div class="track">
-  <span>@amirshayanorfi</span><span>Instagram</span><span>LinkedIn</span><span>Vimeo</span><span>The Password</span><span>What the Fire Took</span><span>The Vessel</span><span>The Primordial Twins</span><span>The Axis</span><span>Through These Hands</span><span>The Roof of the World</span><span>The Last Friend</span><span>The Descent</span><span>The Offering</span><span>The Inheritance</span><span>The Crossing</span><span>Amirshayan Orfi — generative AI artist & motion designer, London</span>
+  <span>@amirshayanorfi</span><span>Instagram</span><span>LinkedIn</span><span>Vimeo</span>
+  <span>The Password</span><span>What the Fire Took</span><span>The Vessel</span>
+  <span>The Primordial Twins</span><span>The Axis</span><span>Through These Hands</span>
+  <span>The Roof of the World</span><span>The Last Friend</span><span>The Descent</span>
+  <span>The Offering</span><span>The Inheritance</span><span>The Crossing</span>
+  <span>Generative AI Artist & Motion Designer, London</span>
 </div></div>
 
 <main>
-  <section class="hero">
+  <section class="hero reveal">
     <h1><span>Amirshayan</span> <span>Orfi</span></h1>
     <p class="role">AI artist, video creator &amp; motion designer.</p>
     <p class="tag">Worlds built frame by frame.</p>
@@ -144,6 +322,50 @@ footer{padding:3rem var(--m);border-top:1px solid var(--line);display:flex;justi
   <section id="films" class="films reveal">
     <h2 class="section-title reveal">All films</h2>
     <div class="film-grid" id="filmGrid"></div>
+  </section>
+
+  <section id="experiments" class="reveal reveal-delay">
+    <h2 class="section-title reveal">AI Experiments</h2>
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="work-media"><img src="/v1_poster.jpg" alt="AI Experiment" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Descent</div><div class="work-sub">AI Cinematography · Underwater</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v2_poster.jpg" alt="AI Experiment" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Offering</div><div class="work-sub">Chiaroscuro · Desert · Character</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v4_poster.jpg" alt="AI Experiment" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Inheritance</div><div class="work-sub">Gothic · Grayscale · Motion Type</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v5_poster.jpg" alt="AI Experiment" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Crossing</div><div class="work-sub">High-Key · Chromatic · Threshold</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="commercial" class="reveal reveal-delay">
+    <h2 class="section-title reveal">Commercial Work</h2>
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="work-media"><img src="/v7_poster.jpg" alt="Commercial Work" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Vessel</div><div class="work-sub">Low-Key · Drapery · Performance</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v9_poster.jpg" alt="Commercial Work" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Axis</div><div class="work-sub">Stillness · Mysticism · Shifting Worlds</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v3_poster.jpg" alt="Commercial Work" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Roof of the World</div><div class="work-sub">Monochrome · Architecture · Atmosphere</div></div>
+      </article>
+      <article class="work-card reveal reveal-delay">
+        <div class="work-media"><img src="/v10_poster.jpg" alt="Commercial Work" loading="lazy"></div>
+        <div class="work-overlay"><div class="work-title">The Last Friend</div><div class="work-sub">Living Painting · Memento Mori · Lamplight</div></div>
+      </article>
+    </div>
   </section>
 
   <section id="about" class="about reveal">
@@ -185,20 +407,23 @@ footer{padding:3rem var(--m);border-top:1px solid var(--line);display:flex;justi
 </footer>
 
 <script>
+/* ---------- Data (12 films) ---------- */
 const FILMS=[
-{id:'the-password',poster:'/v11_poster.jpg',title:'The Password',time:'1:14',tags:['Ancient Text','Gold Leaf','Narration'],url:'/films/the-password/'},
-{id:'what-the-fire-took',poster:'/v12_poster.jpg',title:'What the Fire Took',time:'0:34',tags:['Symmetry','Ritual','Cold Fire'],url:'/films/what-the-fire-took/'},
-{id:'the-vessel',poster:'/v7_poster.jpg',title:'The Vessel',time:'0:43',tags:['Low-Key','Drapery','Performance'],url:'/films/the-vessel/'},
-{id:'the-primordial-twins',poster:'/v8_poster.jpg',title:'The Primordial Twins',time:'0:58',tags:['Duality','Allegory','Dusk to Dawn'],url:'/films/the-primordial-twins/'},
-{id:'the-axis',poster:'/v9_poster.jpg',title:'The Axis',time:'1:19',tags:['Stillness','Mysticism','Shifting Worlds'],url:'/films/the-axis/'},
-{id:'through-these-hands',poster:'/v6_poster.jpg',title:'Through These Hands',time:'0:58',tags:['First-Person','One Life','Analog Grade'],url:'/films/through-these-hands/'},
-{id:'the-roof-of-the-world',poster:'/v3_poster.jpg',title:'The Roof of the World',time:'1:09',tags:['Monochrome','Architecture','Atmosphere'],url:'/films/the-roof-of-the-world/'},
-{id:'the-last-friend',poster:'/v10_poster.jpg',title:'The Last Friend',time:'0:52',tags:['Living Painting','Memento Mori','Lamplight'],url:'/films/the-last-friend/'},
-{id:'the-descent',poster:'/v1_poster.jpg',title:'The Descent',time:'0:46',tags:['AI Cinematography','Underwater','Worldbuilding'],url:'/films/the-descent/'},
-{id:'the-offering',poster:'/v2_poster.jpg',title:'The Offering',time:'0:53',tags:['Chiaroscuro','Desert','Character'],url:'/films/the-offering/'},
-{id:'the-inheritance',poster:'/v4_poster.jpg',title:'The Inheritance',time:'0:48',tags:['Gothic','Grayscale','Motion Type'],url:'/films/the-inheritance/'},
-{id:'the-crossing',poster:'/v5_poster.jpg',title:'The Crossing',time:'0:44',tags:['High-Key','Chromatic','Threshold'],url:'/films/the-crossing/'}
+  {id:'the-password',poster:'/v11_poster.jpg',title:'The Password',time:'1:14',tags:['Ancient Text','Gold Leaf','Narration'],url:'/films/the-password/'},
+  {id:'what-the-fire-took',poster:'/v12_poster.jpg',title:'What the Fire Took',time:'0:34',tags:['Symmetry','Ritual','Cold Fire'],url:'/films/what-the-fire-took/'},
+  {id:'the-vessel',poster:'/v7_poster.jpg',title:'The Vessel',time:'0:43',tags:['Low-Key','Drapery','Performance'],url:'/films/the-vessel/'},
+  {id:'the-primordial-twins',poster:'/v8_poster.jpg',title:'The Primordial Twins',time:'0:58',tags:['Duality','Allegory','Dusk to Dawn'],url:'/films/the-primordial-twins/'},
+  {id:'the-axis',poster:'/v9_poster.jpg',title:'The Axis',time:'1:19',tags:['Stillness','Mysticism','Shifting Worlds'],url:'/films/the-axis/'},
+  {id:'through-these-hands',poster:'/v6_poster.jpg',title:'Through These Hands',time:'0:58',tags:['First-Person','One Life','Analog Grade'],url:'/films/through-these-hands/'},
+  {id:'the-roof-of-the-world',poster:'/v3_poster.jpg',title:'The Roof of the World',time:'1:09',tags:['Monochrome','Architecture','Atmosphere'],url:'/films/the-roof-of-the-world/'},
+  {id:'the-last-friend',poster:'/v10_poster.jpg',title:'The Last Friend',time:'0:52',tags:['Living Painting','Memento Mori','Lamplight'],url:'/films/the-last-friend/'},
+  {id:'the-descent',poster:'/v1_poster.jpg',title:'The Descent',time:'0:46',tags:['AI Cinematography','Underwater','Worldbuilding'],url:'/films/the-descent/'},
+  {id:'the-offering',poster:'/v2_poster.jpg',title:'The Offering',time:'0:53',tags:['Chiaroscuro','Desert','Character'],url:'/films/the-offering/'},
+  {id:'the-inheritance',poster:'/v4_poster.jpg',title:'The Inheritance',time:'0:48',tags:['Gothic','Grayscale','Motion Type'],url:'/films/the-inheritance/'},
+  {id:'the-crossing',poster:'/v5_poster.jpg',title:'The Crossing',time:'0:44',tags:['High-Key','Chromatic','Threshold'],url:'/films/the-crossing/'}
 ];
+
+/* ---------- Render films ---------- */
 const grid=document.getElementById('filmGrid');
 grid.innerHTML=FILMS.map(f=>`
 <article class="film-card reveal" data-url="${f.url}">
@@ -210,12 +435,17 @@ grid.innerHTML=FILMS.map(f=>`
   </div>
 </article>
 `).join('');
+
+/* 3D tilt on mouse move over cards */
 grid.addEventListener('mousemove',e=>{
   const card=e.target.closest('.film-card');
   if(!card) return;
   const r=card.getBoundingClientRect();
-  const x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
-  card.style.transform=`perspective(800px) rotateX(${-((y-cy)/cy)*8}deg) rotateY(${(x-cx)/cx*12}deg) translateY(-4px)`;
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+  const cx=r.width/2,cy=r.height/2;
+  const rotX=-((y-cy)/cy)*6;
+  const rotY=((x-cx)/cx)*10;
+  card.style.transform=`perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
 });
 grid.addEventListener('mouseleave',e=>{
   const card=e.target.closest('.film-card');
@@ -225,25 +455,39 @@ grid.addEventListener('click',e=>{
   const card=e.target.closest('.film-card');
   if(card&&card.dataset.url) location.href=card.dataset.url;
 });
-const video=document.getElementById('heroVideo'),btn=document.getElementById('playShowreel');
+
+/* ---------- Hero video ---------- */
+const video=document.getElementById('heroVideo');
+const btn=document.getElementById('playShowreel');
 video.addEventListener('loadedmetadata',()=>video.classList.add('ready'));
-btn.addEventListener('click',()=>video.paused?video.play():video.pause());
-const cursor=document.getElementById('cursor'),glow=document.getElementById('cursor-glow');
+btn.addEventListener('click',()=>{
+  if(video.paused) video.play(); else video.pause();
+});
+video.addEventListener('play',()=>btn.style.opacity='0');
+video.addEventListener('pause',()=>btn.style.opacity='1');
+
+/* ---------- Custom cursor + ambient follow ---------- */
+const cursor=document.getElementById('cursor');
+const glow=document.getElementById('cursor-glow');
 let cx=0,cy=0,gx=0,gy=0;
 window.addEventListener('mousemove',e=>{
   cx=e.clientX;cy=e.clientY;
-  document.documentElement.style.setProperty('--mx',e.clientX/innerWidth*100+'%');
-  document.documentElement.style.setProperty('--my',e.clientY/innerHeight*100+'%');
+  document.documentElement.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');
+  document.documentElement.style.setProperty('--my',(e.clientY/innerHeight*100)+'%');
 });
 function loop(){
-  gx+=(cx-gx)*0.15;gy+=(cy-gy)*0.15;
+  gx+=(cx-gx)*0.14;gy+=(cy-gy)*0.14;
   cursor.style.left=cx+'px';cursor.style.top=cy+'px';
   glow.style.left=gx+'px';glow.style.top=gy+'px';
   requestAnimationFrame(loop);
 }
 loop();
+
+/* ---------- Scroll reveal ---------- */
 const obs=new IntersectionObserver((ents)=>{
-  ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}});
+  ents.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}
+  });
 },{threshold:0.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
