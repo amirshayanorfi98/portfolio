@@ -17,7 +17,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'out')
 SITE = 'https://www.amirshayanorfi.com'
 FILMS = json.load(open(os.path.join(HERE, 'films.json'), encoding='utf-8'))
 N = len(FILMS)
-WORDS = {10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen', 14: 'fourteen', 15: 'fifteen'}
+WORDS = {10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty'}
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 E = lambda s: html.escape(s, quote=True)
 
@@ -324,7 +324,7 @@ write('index.html', home())
 for i, f in enumerate(FILMS):
     write(f'films/{f["slug"]}/index.html', screening(f, i))
 REEL = {"slug": "showreel", "title": "Showreel", "time": "01:00", "src": "showreel.mp4", "poster": "showreel_poster.jpg",
-        "logline": "Ten films, one cut.", "credit": "Cinematic score"}
+        "logline": "Thirteen films, one cut.", "credit": "Original score"}
 write('showreel/index.html', screening(REEL))
 write('404.html', notfound())
 write('assets/site.css', css)

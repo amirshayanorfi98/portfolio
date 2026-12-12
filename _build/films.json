@@ -1,5 +1,101 @@
 [
  {
+  "title": "The Rust",
+  "time": "00:58",
+  "src": "v16.mp4",
+  "poster": "v16_poster.jpg",
+  "white": false,
+  "logline": "In a field of rusted discs, one crumbles into a mirror and a man with a steel face peels the rust from his own skin. The mirrors were never dull: the rust was on the eyes of the one looking.",
+  "tags": [
+   "Mirror Field",
+   "Oxidised Steel",
+   "Persian Verse"
+  ],
+  "credit": "Directed · beat-cut edit & sound design · music: Dave Gahan, “Saw Something” · verse: Rumi, Masnavi — 2026",
+  "hire": "metal, rust & mirror worlds · music videos & poetry films",
+  "stills": [
+   "assets/stills/s16_1.jpg",
+   "assets/stills/s16_2.jpg",
+   "assets/stills/s16_3.jpg",
+   "assets/stills/s16_4.jpg"
+  ],
+  "slug": "the-rust",
+  "loop": "previews/the-rust.mp4",
+  "uploaded": "2026-12-12"
+ },
+ {
+  "title": "The Glazed Orchard",
+  "time": "00:53",
+  "src": "v15.mp4",
+  "poster": "v15_poster.jpg",
+  "white": false,
+  "logline": "A woman walks an orchard of porcelain trees, then takes a stone to the glaze creeping over her own hand. To love is to stay breakable.",
+  "tags": [
+   "Porcelain",
+   "Cobalt Blue",
+   "Firelight"
+  ],
+  "credit": "Directed · edit & grade · music: Moby, “Porcelain” · words: C. S. Lewis — 2026",
+  "hire": "porcelain & material transformation · music videos & craft brand films",
+  "stills": [
+   "assets/stills/s15_1.jpg",
+   "assets/stills/s15_2.jpg",
+   "assets/stills/s15_3.jpg",
+   "assets/stills/s15_4.jpg"
+  ],
+  "slug": "the-glazed-orchard",
+  "loop": "previews/the-glazed-orchard.mp4",
+  "uploaded": "2026-12-12"
+ },
+ {
+  "title": "The Sound Box",
+  "time": "00:46",
+  "src": "v14.mp4",
+  "poster": "v14_poster.jpg",
+  "white": false,
+  "logline": "Inside a flamenco guitar, a troupe in red stamps the sand into ringing patterns. She never cries in front of anyone; her guitar does it for her.",
+  "tags": [
+   "Flamenco",
+   "Chladni Sand",
+   "Beat Cut"
+  ],
+  "credit": "Directed · edit & sound design · music: B-Tribe, “You Won't See Me Cry” · words: Federico García Lorca — 2026",
+  "hire": "dance cut on the beat · music videos & performance films",
+  "stills": [
+   "assets/stills/s14_1.jpg",
+   "assets/stills/s14_2.jpg",
+   "assets/stills/s14_3.jpg",
+   "assets/stills/s14_4.jpg"
+  ],
+  "slug": "the-sound-box",
+  "loop": "previews/the-sound-box.mp4",
+  "uploaded": "2026-12-12"
+ },
+ {
+  "title": "The Measure",
+  "time": "00:39",
+  "src": "v13.mp4",
+  "poster": "v13_poster.jpg",
+  "white": false,
+  "logline": "An old man stands at the hem of a coat cut for a giant, his tape running out before the sleeve does. He will not be asked why he was not Moses, only why he was not Zusya.",
+  "tags": [
+   "Hasidic Tale",
+   "Forced Scale",
+   "Narration"
+  ],
+  "credit": "Directed · Persian narration & score · after Martin Buber's Tales of the Hasidim — 2026",
+  "hire": "tailoring worlds & forced scale · fashion films & literary adaptations",
+  "stills": [
+   "assets/stills/s13_1.jpg",
+   "assets/stills/s13_2.jpg",
+   "assets/stills/s13_3.jpg",
+   "assets/stills/s13_4.jpg"
+  ],
+  "slug": "the-measure",
+  "loop": "previews/the-measure.mp4",
+  "uploaded": "2026-12-12"
+ },
+ {
   "title": "The Password",
   "time": "01:14",
   "src": "v11.mp4",
