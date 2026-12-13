@@ -1,5 +1,29 @@
 [
  {
+  "title": "Glad Tidings",
+  "time": "01:36",
+  "src": "v17.mp4",
+  "poster": "v17_poster.jpg",
+  "white": false,
+  "logline": "A woman with a fly's wings rises from a sea of red carpet and follows a distant bell along footprints no one is making. The bell belongs to a white falcon, and when it lands on her arm it folds its wings around her: the one searching was the one being sought.",
+  "tags": [
+   "Madder Red",
+   "Carpet World",
+   "White Falcon"
+  ],
+  "credit": "Directed · edit, grade & sound design · music: Dariush, “O' Heart, Glad Tiding” · verse: Hafez, Divan — 2026",
+  "hire": "carpet & textile worlds · music videos & heritage brand films",
+  "stills": [
+   "assets/stills/s17_1.jpg",
+   "assets/stills/s17_2.jpg",
+   "assets/stills/s17_3.jpg",
+   "assets/stills/s17_4.jpg"
+  ],
+  "slug": "glad-tidings",
+  "loop": "previews/glad-tidings.mp4",
+  "uploaded": "2026-12-13"
+ },
+ {
   "title": "The Rust",
   "time": "00:58",
   "src": "v16.mp4",

@@ -15,3 +15,4 @@ the-rust /home/claude/portfolio/v16.mp4 12.25-21.333
 the-glazed-orchard /home/claude/portfolio/v15.mp4 30.375-35.375,43.042-48.0
 the-sound-box /home/claude/portfolio/v14.mp4 2.667-12.417
 the-measure /home/claude/portfolio/v13.mp4 15.667-25.083
+glad-tidings /mnt/user-data/outputs/Mojdeh_v1.mp4 62.5-72.5
