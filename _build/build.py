@@ -156,7 +156,7 @@ def home():
     <div class="hero-foot">
       <p class="role">AI artist, video creator and motion designer.</p>
       <p class="tag">Worlds built frame by frame.</p>
-      <p class="actions"><a class="btn primary" href="/showreel/">{PLAY}Play the showreel <span class="t num">1:00</span></a><a class="btn" href="#contact">Start a project</a></p>
+      <p class="actions"><a class="btn primary" href="/showreel/">{PLAY}Play the showreel <span class="t num">1:21</span></a><a class="btn" href="#contact">Start a project</a></p>
     </div>
   </section>
 
@@ -323,8 +323,8 @@ def write(rel, text):
 write('index.html', home())
 for i, f in enumerate(FILMS):
     write(f'films/{f["slug"]}/index.html', screening(f, i))
-REEL = {"slug": "showreel", "title": "Showreel", "time": "01:00", "src": "showreel.mp4", "poster": "showreel_poster.jpg",
-        "logline": "Thirteen films, one cut.", "credit": "Original score"}
+REEL = {"slug": "showreel", "title": "Showreel", "time": "01:21", "src": "showreel.mp4", "poster": "showreel_poster.jpg",
+        "logline": "Twelve films, one cut.", "credit": "Original score"}
 write('showreel/index.html', screening(REEL))
 write('404.html', notfound())
 write('assets/site.css', css)
