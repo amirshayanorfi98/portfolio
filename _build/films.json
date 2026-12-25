@@ -1,5 +1,98 @@
 [
  {
+  "title": "Who Is It?",
+  "time": "03:00",
+  "src": "v20.mp4",
+  "white": false,
+  "logline": "A rider knocks at a wall as high as the night. The voice behind it asks who is there, and every answer he has is the wrong one.",
+  "slug": "who-is-it",
+  "loop": "previews/who-is-it.mp4",
+  "fa": "کیه؟",
+  "tags": [
+   "Night as a Door",
+   "Madder Red Armour",
+   "One Hatch"
+  ],
+  "hire": "myth, scale & crowd worlds · title sequences & music videos",
+  "uploaded": "2026-12-25",
+  "credit": "Directed · edit, grade & sound design · English dialogue, Persian subtitles · after Rumi, Masnavi, book one · music: Ramin Djawadi, “Light of the Seven” — 2026",
+  "poster": "d/who-is-it-poster.jpg",
+  "stills": [
+   "assets/stills/s20_1.jpg",
+   "assets/stills/s20_2.jpg",
+   "assets/stills/s20_3.jpg",
+   "assets/stills/s20_4.jpg"
+  ],
+  "hatch": [
+   47,
+   45,
+   56
+  ],
+  "short": ""
+ },
+ {
+  "title": "The Scribe",
+  "time": "02:41",
+  "src": "v19.mp4",
+  "white": false,
+  "logline": "Cain finds the man who wrote his crime before he committed it. The scribe has every line of it, except how his brother smiled.",
+  "slug": "the-scribe",
+  "loop": "previews/the-scribe.mp4",
+  "fa": "کاتب",
+  "tags": [
+   "Salt Plain",
+   "Living Ink",
+   "Two-Hander"
+  ],
+  "hire": "dialogue scenes & character pairs · short films & narrative campaigns",
+  "uploaded": "2026-12-25",
+  "credit": "Directed · edit, grade & sound design · original score · English dialogue, Persian subtitles — 2026",
+  "poster": "d/the-scribe-poster.jpg",
+  "stills": [
+   "assets/stills/s19_1.jpg",
+   "assets/stills/s19_2.jpg",
+   "assets/stills/s19_3.jpg",
+   "assets/stills/s19_4.jpg"
+  ],
+  "hatch": [
+   61,
+   60,
+   48
+  ],
+  "short": "Cain finds the man who wrote his crime before he committed it. The scribe has every line of it, except how his brother smiled."
+ },
+ {
+  "title": "The Mountain Carver",
+  "time": "01:11",
+  "src": "v18.mp4",
+  "white": false,
+  "logline": "Farhad cuts a face into the mountain, night after night, and asks it for one word. The mountain answers in the only language it knows: stone.",
+  "slug": "the-mountain-carver",
+  "loop": "previews/the-mountain-carver.mp4",
+  "fa": "کوه‌کن",
+  "tags": [
+   "Rose Sandstone",
+   "Colossal Scale",
+   "Torchlight"
+  ],
+  "hire": "monumental scale & stone worlds · music videos & heritage films",
+  "uploaded": "2026-12-25",
+  "credit": "Directed · beat-cut edit, grade & sound design · after Nezami, Khosrow and Shirin · music: Era, “Enae Volare Mezzo” — 2026",
+  "poster": "d/the-mountain-carver-poster.jpg",
+  "stills": [
+   "assets/stills/s18_1.jpg",
+   "assets/stills/s18_2.jpg",
+   "assets/stills/s18_3.jpg",
+   "assets/stills/s18_4.jpg"
+  ],
+  "hatch": [
+   60,
+   40,
+   48
+  ],
+  "short": "Farhad cuts a face into the mountain, night after night, and asks it for one word. The mountain answers in the only language it knows: stone."
+ },
+ {
   "title": "Glad Tidings",
   "time": "01:36",
   "src": "v17.mp4",
@@ -21,7 +114,14 @@
   ],
   "slug": "glad-tidings",
   "loop": "previews/glad-tidings.mp4",
-  "uploaded": "2026-12-13"
+  "uploaded": "2026-12-13",
+  "fa": "مژده",
+  "hatch": [
+   42,
+   40,
+   46
+  ],
+  "short": "A woman with a fly’s wings follows a distant bell along footprints no one is making. The one searching was the one being sought."
  },
  {
   "title": "The Rust",
@@ -45,7 +145,14 @@
   ],
   "slug": "the-rust",
   "loop": "previews/the-rust.mp4",
-  "uploaded": "2026-12-12"
+  "uploaded": "2026-12-12",
+  "fa": "زنگار",
+  "hatch": [
+   67,
+   44,
+   48
+  ],
+  "short": "In a field of rusted discs, a man with a steel face peels the rust from his own skin. The mirrors were never dull."
  },
  {
   "title": "The Glazed Orchard",
@@ -69,7 +176,14 @@
   ],
   "slug": "the-glazed-orchard",
   "loop": "previews/the-glazed-orchard.mp4",
-  "uploaded": "2026-12-12"
+  "uploaded": "2026-12-12",
+  "fa": "",
+  "hatch": [
+   46,
+   45,
+   50
+  ],
+  "short": ""
  },
  {
   "title": "The Sound Box",
@@ -93,7 +207,14 @@
   ],
   "slug": "the-sound-box",
   "loop": "previews/the-sound-box.mp4",
-  "uploaded": "2026-12-12"
+  "uploaded": "2026-12-12",
+  "fa": "جعبه‌ی صدا",
+  "hatch": [
+   50,
+   45,
+   54
+  ],
+  "short": "Inside a flamenco guitar, a troupe in red stamps the sand into ringing patterns. She never cries in front of anyone; her guitar does it for her."
  },
  {
   "title": "The Measure",
@@ -117,7 +238,14 @@
   ],
   "slug": "the-measure",
   "loop": "previews/the-measure.mp4",
-  "uploaded": "2026-12-12"
+  "uploaded": "2026-12-12",
+  "fa": "قواره",
+  "hatch": [
+   63,
+   78,
+   42
+  ],
+  "short": "An old man stands at the hem of a coat cut for a giant, his tape running out before the sleeve does."
  },
  {
   "title": "The Password",
@@ -141,7 +269,14 @@
   ],
   "slug": "the-password",
   "loop": "previews/the-password.mp4",
-  "uploaded": "2026-12-01"
+  "uploaded": "2026-12-01",
+  "fa": "رمزِ عبور",
+  "hatch": [
+   51,
+   60,
+   46
+  ],
+  "short": "Gold on his lips, a field of white masks, a guardian at the dark water. Forgetting is the easy drink; memory has to be asked for, in the right words."
  },
  {
   "title": "What the Fire Took",
@@ -165,7 +300,14 @@
   ],
   "slug": "what-the-fire-took",
   "loop": "previews/what-the-fire-took.mp4",
-  "uploaded": "2026-12-01"
+  "uploaded": "2026-12-01",
+  "fa": "آتش",
+  "hatch": [
+   50,
+   30,
+   46
+  ],
+  "short": "A catapult, a veiled man in white, a fire raised to end him. The flames turn cool and take only his chains."
  },
  {
   "title": "The Vessel",
@@ -189,7 +331,14 @@
   ],
   "slug": "the-vessel",
   "loop": "previews/the-vessel.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   50,
+   42,
+   42
+  ],
+  "short": ""
  },
  {
   "title": "The Primordial Twins",
@@ -213,7 +362,14 @@
   ],
   "slug": "the-primordial-twins",
   "loop": "previews/the-primordial-twins.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   48,
+   42,
+   52
+  ],
+  "short": ""
  },
  {
   "title": "The Axis",
@@ -237,7 +393,14 @@
   ],
   "slug": "the-axis",
   "loop": "previews/the-axis.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   50,
+   34,
+   50
+  ],
+  "short": ""
  },
  {
   "title": "Through These Hands",
@@ -261,7 +424,14 @@
   ],
   "slug": "through-these-hands",
   "loop": "previews/through-these-hands.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   47,
+   36,
+   54
+  ],
+  "short": ""
  },
  {
   "title": "The Roof of the World",
@@ -285,7 +455,14 @@
   ],
   "slug": "the-roof-of-the-world",
   "loop": "previews/the-roof-of-the-world.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   49,
+   58,
+   42
+  ],
+  "short": ""
  },
  {
   "title": "The Last Friend",
@@ -309,7 +486,14 @@
   ],
   "slug": "the-last-friend",
   "loop": "previews/the-last-friend.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   70,
+   40,
+   44
+  ],
+  "short": ""
  },
  {
   "title": "The Descent",
@@ -333,7 +517,14 @@
   ],
   "slug": "the-descent",
   "loop": "previews/the-descent.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   51,
+   34,
+   42
+  ],
+  "short": ""
  },
  {
   "title": "The Offering",
@@ -357,7 +548,14 @@
   ],
   "slug": "the-offering",
   "loop": "previews/the-offering.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   51,
+   58,
+   42
+  ],
+  "short": ""
  },
  {
   "title": "The Inheritance",
@@ -381,7 +579,14 @@
   ],
   "slug": "the-inheritance",
   "loop": "previews/the-inheritance.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   47,
+   47,
+   40
+  ],
+  "short": ""
  },
  {
   "title": "The Crossing",
@@ -405,6 +610,13 @@
   ],
   "slug": "the-crossing",
   "loop": "previews/the-crossing.mp4",
-  "uploaded": "2026-11-17"
+  "uploaded": "2026-11-17",
+  "fa": "",
+  "hatch": [
+   50,
+   63,
+   52
+  ],
+  "short": ""
  }
 ]
