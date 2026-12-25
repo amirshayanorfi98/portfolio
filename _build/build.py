@@ -150,6 +150,7 @@ def screening(f, i=None):
     film = i is not None
     rows = [('Runtime', mm(f['time'])), ('Year', f['year'])]
     if film: rows += [('Look', cap(', '.join(low(t) for t in f['tags']))), ('Suited to', cap('; '.join(x.strip() for x in f['hire'].replace(' & ', ' and ').split(' · '))))]
+    if f.get('played'): rows += [('Score played on', f['played'])]
     facts = ''.join(f'<dt>{a}</dt><dd>{esc(b)}</dd>' for a, b in rows if b)
     fa = f'<p class="fa p-fa" lang="fa">{f["fa"]}</p>' if f['fa'] else ''
     buttons = '<a class="btn" href="/#contact">Commission this look</a>' if film else '<a class="btn" href="/#contact">Get in touch</a>'
